@@ -4,7 +4,7 @@ import { InputControl } from '../../components/InputControl';
 import { ComboControl } from '../../components/ComboControl';
 import CareersService from '../../services/careers/CareersService'
 import CurriculumService from '../../services/careers/CurriculumService'
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 import { UserContext } from '../../context/UserProvider'
 
 import '../../styles/pages/students/FolderModal.css'

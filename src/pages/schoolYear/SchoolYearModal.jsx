@@ -9,7 +9,7 @@ import SchoolYearYUP from '../../schemas/schoolYear/SchoolYearYUP'
 import SchoolYearService from '../../services/schoolYears/SchoolYearService'
 import CareersService from '../../services/careers/CareersService'
 import CurriculumService from '../../services/careers/CurriculumService'
-import toast from 'react-hot-toast'
+import toast from '../../utils/toast'
 import { UserContext } from '../../context/UserProvider'
 
 export const SchoolYearModal = ({ setModal, getAll }) => {

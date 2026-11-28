@@ -9,7 +9,7 @@ import { PathInfo } from '../../components/PathInfo';
 import { useNavigate } from 'react-router-dom';
 import { useParams } from 'react-router-dom';
 import SubjectService from '../../services/careers/SubjectsService';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 
 export const SchoolYearSubjects = () => {
 

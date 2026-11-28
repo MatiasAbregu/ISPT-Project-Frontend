@@ -33,11 +33,22 @@
 
 .examRegistrationsPage .registered {
     background-color: #10b723;
+    white-space: nowrap;
+    padding: 16px 20px;
+    font-size: 0.95rem;
+    vertical-align: middle;
+}
+
+.examRegistrationsPage .alreadyTaken {
+    background-color: #f0c64b;
+    color: #392d0d;
+    white-space: nowrap;
 }
 
 .examRegistrationsPage .closed,
 .available,
 .registered,
+.alreadyTaken,
 .closedUnder {
     display: inline-block;
     padding: 15px 15px;

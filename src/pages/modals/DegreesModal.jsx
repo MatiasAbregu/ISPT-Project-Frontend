@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react'
 import '../../styles/pages/modals/DegreesModal.css'
 import { InputControl } from '../../components/InputControl'
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 import DegreeService from '../../services/students/DegreeService';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';

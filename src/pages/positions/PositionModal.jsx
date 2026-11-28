@@ -9,7 +9,7 @@ import { useForm } from 'react-hook-form'
 import StrictPersonYUP from '../../schemas/person-schemas/StrictPersonYUP'
 import { UserContext } from '../../context/UserProvider'
 import PositionService from '../../services/positions/PositionService'
-import toast from 'react-hot-toast'
+import toast from '../../utils/toast'
 
 const provinces = {
     "Argentina": [{ key: 1, value: "Córdoba" }, { key: 2, value: "Buenos Aires" }, { key: 3, value: "Mendoza" }],

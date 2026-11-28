@@ -6,7 +6,7 @@ import ContactYUP from '../../schemas/person-schemas/ContactYUP';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import PersonService from '../../services/people/PersonService';
-import toast from 'react-hot-toast'
+import toast from '../../utils/toast'
 
 export const ContactModal = ({ setModal, personId }) => {
 

@@ -9,7 +9,7 @@ import TeacherService from '../../services/teachers/TeacherService'
 import StudentService from '../../services/students/StudentService'
 
 import '../../styles/pages/students/AddExistentPersonModal.css'
-import toast from 'react-hot-toast'
+import toast from '../../utils/toast'
 
 export const AddExistentPersonModal = ({ setModal, typeModal, getAll }) => {
 

@@ -8,7 +8,7 @@ import { Footer } from "../components/Footer";
 import { InputControl } from "../components/InputControl";
 import { UserContext } from '../context/UserProvider';
 import AuthService from '../services/auth/AuthService';
-import toast from 'react-hot-toast';
+import toast from '../utils/toast';
 
 export const Login = () => {
 
@@ -22,13 +22,22 @@ export const Login = () => {
     const { register, handleSubmit, formState: { errors }, setValue, watch } = useForm({ resolver: yupResolver(LoginYUP) });
 
     const onHandle = async (e) => {
-        const res = (await AuthService.login(e)).data;
+        try {
+            const res = (await AuthService.login(e)).data;
+            if (res.statusCode >= 200 && res.statusCode < 300) {
+                login(res.object, e.rememberMe);
+                navigate("/inicio");
+                return;
+            }
 
-        if (res.statusCode >= 200 && res.statusCode < 300) {
-            login(res.object, e.rememberMe);
-            navigate("/inicio");
-        } else {
-            toast.error("No se pudo conectar con el servidor.");
+            toast.error(res.message ?? "Usuario o contraseña incorrectos.");
+        } catch (error) {
+            const message = error.response?.data?.message
+                ?? error.response?.data?.Message
+                ?? (error.request
+                    ? "No se pudo conectar con el servidor."
+                    : "No se pudo iniciar sesión.");
+            toast.error(message);
         }
     }
 

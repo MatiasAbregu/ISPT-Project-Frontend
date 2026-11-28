@@ -66,7 +66,7 @@ export const SchoolYear = () => {
                             const safeName = `${obj.careerName}, ${obj.resolution.replace("/", "_")}, ${obj.schoolYearNumber}`;
                             navigate(`/ciclos-lectivos:${safeName}/${obj.id}/espacios-curriculares`);
                         } },
-                        ...(user?.roles?.includes("Preceptor") ? [{ value: "inscriptionRequests", onclick: (obj) => {
+                        ...(user?.roles?.some(role => role === "Preceptor" || role === "Directivo") ? [{ value: "inscriptionRequests", onclick: (obj) => {
                             const safeName = `${obj.careerName}, ${obj.resolution.replace("/", "_")}, ${obj.schoolYearNumber}`;
                             navigate(`/ciclos-lectivos:${safeName}/${obj.id}/solicitudes-inscripcion`);
                         } }] : [])

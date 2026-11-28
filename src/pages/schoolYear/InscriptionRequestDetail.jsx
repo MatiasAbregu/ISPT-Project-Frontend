@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import toast from 'react-hot-toast';
+import { useNavigate, useParams } from 'react-router-dom';
+import toast from '../../utils/toast';
 import { Sidebar } from '../../components/Sidebar';
 import { Footer } from '../../components/Footer';
 import { PathInfo } from '../../components/PathInfo';
@@ -19,7 +19,8 @@ const statusLabels = {
 };
 
 export const InscriptionRequestDetail = () => {
-    const { id: schoolYearId, fileCurriculumId } = useParams();
+    const { id: schoolYearId, fileCurriculumId, ciclosLectivosSlug } = useParams();
+    const navigate = useNavigate();
     const [requests, setRequests] = useState([]);
     const [decisions, setDecisions] = useState({});
     const [savedDecisions, setSavedDecisions] = useState({});
@@ -65,13 +66,17 @@ export const InscriptionRequestDetail = () => {
     };
 
     const saveDecisions = async () => {
-        if (changedDecisions.length === 0) return;
+        if (changedDecisions.length === 0) {
+            navigate(`/${ciclosLectivosSlug}/${schoolYearId}/solicitudes-inscripcion`);
+            return;
+        }
         setSaving(true);
         try {
             const response = await InscriptionRequestsService.review(schoolYearId, changedDecisions);
-            if (response.data.statusCode >= 200 && response.data.statusCode < 300) {
+            if (response.status >= 200 && response.status < 300) {
                 setSavedDecisions(current => ({ ...current, ...Object.fromEntries(changedDecisions.map(item => [item.fileDivisionId, item.status])) }));
-                toast.success(response.data.message || 'Cambios guardados.');
+                toast.success(response.data?.message || 'Cambios guardados.');
+                navigate(`/${ciclosLectivosSlug}/${schoolYearId}/solicitudes-inscripcion`);
             }
         } catch (error) {
             toast.error(error.response?.data?.message ?? 'No se pudieron guardar las decisiones.');
@@ -107,6 +112,9 @@ export const InscriptionRequestDetail = () => {
                     ]}
                     data={tableData}
                     hiddenColumns={['fileDivisionId', 'decisionStatus']}
+                    renderCell={(row, key, value) => key === 'Estado'
+                        ? <span className={`inscriptionDecisionStatus inscriptionDecisionStatus-${row.decisionStatus}`}>{value}</span>
+                        : undefined}
                 />
                 <div className="inscriptionRequestsControls">
                     <button type="button" className="add-button acceptAllButton" disabled={saving || divisions.length === 0} onClick={() => setDecisionForAll(ACCEPTED)}>
@@ -115,7 +123,7 @@ export const InscriptionRequestDetail = () => {
                     <button type="button" className="add-button rejectAllButton" disabled={saving || divisions.length === 0} onClick={() => setDecisionForAll(REJECTED)}>
                         Rechazar todas
                     </button>
-                    <button type="button" className="add-button saveInscriptionDecisionsButton" disabled={saving || changedDecisions.length === 0} onClick={saveDecisions}>
+                    <button type="button" className="add-button saveInscriptionDecisionsButton" disabled={saving || divisions.length === 0} onClick={saveDecisions}>
                         {saving ? 'Guardando...' : 'Guardar cambios'}
                     </button>
                 </div>

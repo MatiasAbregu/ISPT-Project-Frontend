@@ -8,7 +8,7 @@ import { Table } from '../../components/Table'
 import { CorrelativesModal } from './CorrelativesModal'
 import { ScheduleModal } from '../modals/ScheduleModal'
 import { ComboControl } from '../../components/ComboControl'
-import toast from 'react-hot-toast'
+import toast from '../../utils/toast'
 import { useNavigate, useParams } from 'react-router'
 import EnrollmentService from '../../services/courses/EnrollmentService'
 import StudentInscriptionYUP from '../../schemas/enrollments/StudentInscriptionYUP'
@@ -55,6 +55,9 @@ export const EnrollmentSubjects = () => {
         const subjectDivisionContext = subjectDivisionIds.join(',');
         return (
             <ComboControl key={subject.subjectId} icon={"groups"}
+                className="enrollmentDivisionCombo"
+                portal
+                labelOutside
                 options={subject.divisions.map(division => ({
                     key: division.divisionId,
                     value: division.divisionName

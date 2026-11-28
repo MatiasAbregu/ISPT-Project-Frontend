@@ -1,35 +1,152 @@
 .examCard {
+    box-sizing: border-box;
     display: flex;
+    width: min(430px, calc(100% - 32px));
+    min-width: 280px;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: #3f0d53b3;
+    gap: 14px;
+    margin: 12px;
+    padding: 22px 24px;
     border-radius: 10px;
-    padding: 2%;
-    margin: 2%;
-    padding-top: 0%;
+    background-color: #3f0d53b3;
+    color: #fff;
+    font-family: 'Teachers', cursive;
 }
 
-.register-button, .cancel-button {
-    background-color: white;
+.examCard p,
+.examCard li,
+.examCard strong {
+    font-family: 'Teachers', cursive;
+}
+
+.examCard h3,
+.examCard h4 {
+    font-family: 'Prompt', sans-serif;
+}
+
+.examCardIcon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+    border-radius: 8px;
+    background: rgb(255 255 255 / 14%);
+    color: rgb(255 255 255 / 85%);
+    font-size: 19px;
+    line-height: 1;
+}
+
+.examCardHeader {
     display: flex;
-    text-decoration: none;
-    padding: 10px 20px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgb(255 255 255 / 25%);
+}
+
+.examCardHeader h3,
+.examCardHeader p,
+.examCardTribunal h4,
+.examCardDetails p {
+    display: flex;
+    align-items: center;
+}
+
+.examCardHeader h3,
+.examCardHeader p,
+.examCardDetails p,
+.examCardTribunal p {
+    margin: 0;
+}
+
+.examCardHeader h3 {
+    font-size: 1.1rem;
+}
+
+.examCardHeader p {
+    gap: 0;
+}
+
+.examCardDetails {
+    display: grid;
+    gap: 8px;
+}
+
+.examCardDetails p {
+    align-items: center;
+    gap: 0;
+    line-height: 1.4;
+}
+
+.examCardDetails p > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.examCardTribunal {
+    padding-top: 10px;
+    border-top: 1px solid rgb(255 255 255 / 25%);
+}
+
+.examCardTribunal h4 {
+    margin: 0 0 7px;
+    font-size: 1rem;
+}
+
+.examCardTribunal ul {
+    display: grid;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.register-button,
+.cancel-button {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 18px;
+    border: 0;
     border-radius: 20px;
-    border: none;
+    background: #fff;
     color: #6f2c7e;
     cursor: pointer;
+    text-decoration: none;
     transition: transform .3s ease, color .3s ease, background-color .3s ease;
 }
 
 .register-button:hover {
-    background-color: #2dca2d;
-    color: white;
-    transform: scale(1.05);
+    transform: scale(1.03);
+    background: #2dca2d;
+    color: #fff;
 }
 
 .cancel-button:hover {
-    background-color: #ff4444;
-    color: white;
-    transform: scale(1.05);
+    transform: scale(1.03);
+    background: #bb2525;
+    color: #fff;
+}
+
+.register-button.blocked {
+    opacity: .58;
+    cursor: not-allowed;
+}
+
+.register-button.blocked:hover {
+    transform: none;
+    background: #fff;
+    color: #6f2c7e;
+}
+
+@media (max-width: 480px) {
+    .examCard {
+        min-width: 0;
+        padding: 18px;
+    }
 }

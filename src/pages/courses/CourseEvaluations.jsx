@@ -6,7 +6,7 @@ import { Sidebar } from '../../components/Sidebar';
 import { useNavigate, useParams } from 'react-router-dom';
 import { EvaluationsModal } from './EvaluationsModal';
 import { PathInfo } from '../../components/PathInfo';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 import EvaluationsCourse from '../../services/courses/EvaluationsCourse';
 import '../../styles/pages/courses/CourseEvaluations.css';
 

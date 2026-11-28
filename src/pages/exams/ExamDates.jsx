@@ -8,7 +8,7 @@ import { UserContext } from '../../context/UserProvider';
 import { ExamModal } from './ExamModal';
 import '../../styles/pages/exams/ExamDates.css';
 import ExamService from '../../services/exams/FinalExamService';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 import FinalExamService from '../../services/exams/FinalExamService';
 
 export const ExamDates = () => {
@@ -97,7 +97,7 @@ export const ExamDates = () => {
                             width: 160
                         }
                     ]} options={
-                        (user.roles.includes("Directivo") || user.roles.includes("Preceptor")) ?
+                        user.roles.includes("Directivo") ?
                             [
                                 {
                                     value: "eye", onclick: (obj) => {
@@ -105,7 +105,7 @@ export const ExamDates = () => {
                                         setModal(true);
                                     }
                                 },
-                                { value: "exams", onclick: () => { navigate("/mesas-examen/1/notas") } },
+                                { value: "exams", icon: "groups", onclick: (obj) => { navigate(`/mesas-examen/${obj.id}/notas`) } },
                                 {
                                     value: "edit", onclick: (obj) => {
                                         setTypeModal(<ExamModal examId={obj.id} setModal={setModal} getAll={getAllExams} />);
@@ -118,7 +118,7 @@ export const ExamDates = () => {
                                     }
                                 }
                             ]
-                            :
+                            : user.roles.includes("Preceptor") || user.roles.includes("Docente") ?
                             [
                                 {
                                     value: "eye", onclick: (obj) => {
@@ -126,10 +126,11 @@ export const ExamDates = () => {
                                         setModal(true);
                                     }
                                 },
-                                { value: "exams", onclick: () => { navigate("/mesas-examen/1/notas") } }
-                            ]
+                                { value: "exams", icon: "groups", onclick: (obj) => { navigate(`/mesas-examen/${obj.id}/notas`) } }
+                            ] : undefined
                     }
                     showId={false}
+                    hiddenColumns={["subjectId"]}
                     data={data} />
                 <Footer />
             </div>

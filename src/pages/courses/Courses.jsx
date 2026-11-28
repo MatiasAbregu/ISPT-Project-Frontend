@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import { ScheduleModal } from '../modals/ScheduleModal';
 import { UserContext } from '../../context/UserProvider';
 import TeacherCourses from '../../services/courses/TeacherCourses';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 
 export const Courses = () => {
 
@@ -112,8 +112,8 @@ export const Courses = () => {
                                 setModal(true);
                             }
                         },
-                        { value: "exams", onclick: (obj) => { navigate(`/cursos/${obj.divisionId}/evaluaciones`) } },
-                        { value: "attendance", onclick: (obj) => { navigate(`/cursos/${obj.divisionId}/asistencia`) } },
+                        { value: "exams", icon: "list_alt_check", onclick: (obj) => { navigate(`/cursos/${obj.divisionId}/evaluaciones`) } },
+                        { value: "attendance", icon: "calendar_add_on", onclick: (obj) => { navigate(`/cursos/${obj.divisionId}/asistencia`) } },
                         { value: "iefi", onclick: (obj) => { navigate(`/cursos/${obj.divisionId}/iefi`) } },
                         { value: "lock", onclick: (obj) => closeDivision(obj), title: "Cerrar curso" }
                     ]}

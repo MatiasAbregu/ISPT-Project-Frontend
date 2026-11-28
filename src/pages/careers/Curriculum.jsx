@@ -10,7 +10,7 @@ import { UserContext } from '../../context/UserProvider';
 import CurriculumService from '../../services/careers/CurriculumService';
 import { useParams } from 'react-router';
 import { useNavigate } from 'react-router-dom';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 
 export const Curriculum = () => {
 

@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import { useContext } from 'react';
 import { UserContext } from '../../context/UserProvider';
 import { ScheduleTemplateModal } from './ScheduleTemplateModal';
-import toast from 'react-hot-toast'
+import toast from '../../utils/toast'
 import '../../styles/pages/careers/ScheduleTemplates.css';
 import ScheduleTemplateService from '../../services/careers/ScheduleTemplateService';
 

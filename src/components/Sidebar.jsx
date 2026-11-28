@@ -117,7 +117,7 @@ export const Sidebar = () => {
                         : undefined
                 }
                 {user ?
-                    user.roles.includes("Directivo") || user.roles.includes("Docente") ?
+                    user.roles.includes("Directivo") || user.roles.includes("Preceptor") || user.roles.includes("Docente") ?
                         <>
                             <NavLink to={"/mesas-examen"} className={url.pathname.startsWith("/mesas-examen") ? "activated" : ""}>
                                 <span className="material-symbols-outlined">table_chart</span><li>

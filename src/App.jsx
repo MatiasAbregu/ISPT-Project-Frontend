@@ -64,7 +64,6 @@ function App() {
           <Route path='/inicio' element={<Home />} />
           <Route path='/estudiantes' element={<Students />} />
           <Route path='/novedades' element={<News />} />
-        </Route>
 
         <Route path='/estudiantes/:id/espacios-curriculares' element={<StudentSections />} />
 
@@ -115,6 +114,7 @@ function App() {
         <Route path='/asistencias-cursos' element={<Attendance />} />
         <Route path='/asistencias-cursos/:id/asistencia' element={<CourseAttendance />} />
         <Route path='/asistencias-cursos/:id/asistencia/:fecha' element={<DailyAttendance />} />
+        </Route>
         </Routes>
       </FilterProvider>
     </BrowserRouter>

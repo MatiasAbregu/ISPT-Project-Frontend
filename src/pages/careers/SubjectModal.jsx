@@ -9,7 +9,7 @@ import SubjectYUP from '../../schemas/careers/SubjectYUP'
 import { TimeControl } from '../../components/TimeControl'
 import SubjectService from '../../services/careers/SubjectsService'
 import { useParams } from 'react-router'
-import toast from 'react-hot-toast'
+import toast from '../../utils/toast'
 import { useContext } from 'react'
 import { UserContext } from '../../context/UserProvider'
 

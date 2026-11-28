@@ -10,7 +10,7 @@ import '../../styles/pages/teachers/Assignations.css';
 import { UserContext } from '../../context/UserProvider';
 import { useNavigate, useParams } from 'react-router';
 import TeacherAssignationService from '../../services/teachers/TeacherAssignationService';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 import { ObservationModal } from '../modals/ObservationModal';
 
 export const Assignations = () => {

@@ -10,7 +10,7 @@ import { ContactModal } from "../modals/ContactModal";
 import { ObservationModal } from "../modals/ObservationModal";
 import { FolderModal } from "./FolderModal";
 import StudentService from "../../services/students/StudentService";
-import toast from "react-hot-toast";
+import toast from '../../utils/toast';
 import { AddExistentPersonModal } from '../modals/AddExistentPersonModal'
 
 import "../../styles/pages/students/Students.css";

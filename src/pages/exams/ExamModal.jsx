@@ -7,7 +7,7 @@ import { DateControl } from '../../components/DateControl'
 import { TimeControl } from '../../components/TimeControl'
 import SubjectsService from '../../services/careers/SubjectsService'
 import FinalExamService from '../../services/exams/FinalExamService'
-import toast from 'react-hot-toast'
+import toast from '../../utils/toast'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import FinalExamYUP from '../../schemas/exams/FinalExamYUP'
@@ -103,12 +103,13 @@ export const ExamModal = ({ setModal, getAll, examId, readOnly = false }) => {
                 };
 
                 const formattedDate = data.date ? data.date.split('T')[0] : '';
+                const formattedTime = data.time ? String(data.time).slice(0, 5) : '';
                 setTribunal(tribunalData);
 
                 reset({
                     Id: data.id,
                     Date: formattedDate,
-                    Time: data.time,
+                    Time: formattedTime,
                     PageNumber: data.pageNumber ?? 0,
                     RecordBook: data.recordBook ?? 0,
                     subjectId: data.subjectId,

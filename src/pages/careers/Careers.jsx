@@ -8,7 +8,7 @@ import { CareerModal } from './CareerModal';
 import { UserContext } from '../../context/UserProvider';
 import CareersService from '../../services/careers/CareersService';
 import { useNavigate } from 'react-router-dom';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 
 export const Careers = () => {
 

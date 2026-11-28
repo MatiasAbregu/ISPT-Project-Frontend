@@ -7,7 +7,7 @@ import '../../styles/pages/studentSubjects/StudentEvaluations.css';
 import { PathInfo } from '../../components/PathInfo';
 import { useParams } from 'react-router-dom';
 import StudentService from '../../services/students/StudentService';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 
 const examTypes = {
     1: "Práctico",

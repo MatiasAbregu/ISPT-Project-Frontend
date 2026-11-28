@@ -10,7 +10,7 @@ import { StudentExamModal } from './StudentExamModal';
 import { StudentAttendanceModal } from './StudentAttendanceModal';
 import StudentService from '../../services/students/StudentService';
 import EnrollmentService from '../../services/courses/EnrollmentService';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 
 const getSubjectStatusLabel = (status) => ({
     SinCursar: "Sin cursar",
@@ -33,16 +33,21 @@ export const StudentSubjects = () => {
             try {
                 const response = await StudentService.getMySubjects();
                 const rows = response.data?.object ?? [];
-                setSubjects(rows.map((row) => ({
-                    fileDivisionId: row.fileDivisionId ?? row.FileDivisionId,
-                    divisionId: row.divisionId ?? row.DivisionId,
-                    materia: row.subject,
-                    anio: row.schoolYear,
-                    division: row.division,
-                    promedio: row.average == null ? "Sin datos" : row.average,
-                    asistencia: row.attendancePercentage == null ? "Sin datos" : `${row.attendancePercentage}%`,
-                    estado: getSubjectStatusLabel(row.status ?? row.Status)
-                })));
+                setSubjects(rows.map((row) => {
+                    const lastExam = row.lastFinalExam ?? row.LastFinalExam ?? null;
+                    const lastExamResult = lastExam?.result ?? lastExam?.Result;
+                    return {
+                        fileDivisionId: row.fileDivisionId ?? row.FileDivisionId,
+                        divisionId: row.divisionId ?? row.DivisionId,
+                        materia: row.subject ?? row.Subject,
+                        anio: row.schoolYear ?? row.SchoolYear,
+                        division: row.division ?? row.Division,
+                        promedio: (row.average ?? row.Average) == null ? "Sin datos" : (row.average ?? row.Average),
+                        asistencia: (row.attendancePercentage ?? row.AttendancePercentage) == null ? "Sin datos" : `${row.attendancePercentage ?? row.AttendancePercentage}%`,
+                        estado: lastExamResult === 'Aprobado' ? 'Aprobado' : getSubjectStatusLabel(row.status ?? row.Status),
+                        ultimaMesa: lastExam
+                    };
+                }));
             } catch (error) {
                 console.error("Error al cargar los espacios curriculares del estudiante:", error);
                 setSubjects([]);
@@ -102,11 +107,11 @@ export const StudentSubjects = () => {
                         }
                 ]} options={[{ value: "degrees", onclick: (row) => { navigate(`/mis-materias/${row.fileDivisionId}/evaluaciones`) } },
                     { value: "schedule", onclick: showSchedules },
-                    { value: "finalExams", onclick: () => { setTypeModal(<StudentExamModal setModal={setModal} />); setModal(true); } },
+                    { value: "finalExams", onclick: (row) => { setTypeModal(<StudentExamModal setModal={setModal} exam={row.ultimaMesa} />); setModal(true); } },
                     { value: "attendance", onclick: (row) => { setTypeModal(<StudentAttendanceModal setModal={setModal} fileDivisionId={row.fileDivisionId} subject={row.materia} />); setModal(true); } },
                     { value: "iefi", onclick: (obj) => { navigate(`/mis-materias/${obj.divisionId}/iefi`) } }]}
                     data={subjects}
-                    hiddenColumns={["fileDivisionId", "divisionId"]}/>
+                    hiddenColumns={["fileDivisionId", "divisionId", "ultimaMesa"]}/>
                 <Footer />
             </div>
         </article>

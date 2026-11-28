@@ -5,7 +5,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import TribunalFinalExamYUP from '../../schemas/exams/TribunalFinalExamYUP'
 import TeacherService from '../../services/teachers/TeacherService'
 import PositionService from '../../services/positions/PositionService'
-import toast from 'react-hot-toast'
+import toast from '../../utils/toast'
 
 import '../../styles/pages/exams/ExamTribunalModal.css'
 

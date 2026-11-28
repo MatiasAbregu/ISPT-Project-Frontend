@@ -7,7 +7,7 @@ import '../../styles/pages/courses/DailyAttendance.css';
 import { PathInfo } from '../../components/PathInfo';
 import { useParams } from 'react-router-dom';
 import TeacherCourses from '../../services/courses/TeacherCourses';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 
 export const DailyAttendance = () => {
     const { fecha } = useParams();

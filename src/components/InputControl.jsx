@@ -1,4 +1,4 @@
-import React, { useContext, useRef, useState } from "react";
+import React, { useContext, useRef } from "react";
 import '../styles/components/InputControl.css';
 import { FilterContext } from "../context/FilterProvider";
 
@@ -100,12 +100,11 @@ export const InputControl = ({ children, type, icon, register,
         );
     } else { // Si no cumple ninguna condición anterior, es un checkbox
         if (typeCheckbox == 2) {
-            const [check, setCheck] = useState(checked ?? false);
+            const check = Boolean(checked);
 
             return (
                 <div className="checkControl" onClick={readonly ? undefined : () => {
-                    const newValue = !check; setCheck(newValue);
-                    if (typeof onclick === "function") onclick(newValue);
+                    if (typeof onclick === "function") onclick(!check);
                 }}>
                     <input type="checkbox" readOnly={readonly} style={{ display: "none" }} />
                     <span className="material-symbols-outlined" >{check ? "check_circle" : "circle"}</span>

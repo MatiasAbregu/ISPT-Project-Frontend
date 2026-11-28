@@ -12,7 +12,7 @@ import { useParams } from 'react-router';
 import CorrelativesService from '../../services/careers/CorrelativeService';
 
 import '../../styles/pages/careers/Correlatives.css';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 
 export const Correlatives = () => {
 

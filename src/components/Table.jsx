@@ -22,6 +22,13 @@ const searchableText = (value) => {
     return String(value);
 };
 
+const getRowKey = (row, fallbackIndex) => {
+    const identity = row?.id ?? row?.Id ?? row?.fileDivisionId ?? row?.FileDivisionId
+        ?? row?.divisionId ?? row?.DivisionId ?? row?.subjectId ?? row?.SubjectId
+        ?? row?.code ?? row?.Code;
+    return identity == null ? `row-${fallbackIndex}` : `row-${identity}`;
+};
+
 export const Table = ({ columns, data, options, checkboxs, checkboxReadOnly = false, showId, onCheckboxChange, hiddenColumns = [], renderCell, paginate = true }) => {
     const { searchTerm } = useContext(FilterContext);
     const [currentPage, setCurrentPage] = useState(1);
@@ -213,7 +220,7 @@ export const Table = ({ columns, data, options, checkboxs, checkboxReadOnly = fa
                 {
                     Array.isArray(paginatedData) && paginatedData.length > 0 ?
                         paginatedData.map((obj, i) =>
-                            <tr key={i}>
+                            <tr key={getRowKey(obj, ((visiblePage - 1) * pageSize) + i)}>
                                 {
                                     checkboxs ?
                                         Object.entries(obj).map(([key, value], i2) => {
@@ -334,7 +341,7 @@ export const Table = ({ columns, data, options, checkboxs, checkboxReadOnly = fa
                                                         else if (v.value == "exams")
                                                             return (<span key={i} className="material-symbols-outlined tableBtnOrange"
                                                                 onClick={() => v.onclick && v.onclick(obj, i)}>
-                                                                calendar_add_on
+                                                                {v.icon || "calendar_add_on"}
                                                             </span>)
                                                         else if (v.value == "lock")
                                                             return (<span key={i} className="material-symbols-outlined tableBtnRed" title={v.title || "Cerrar curso"}
@@ -355,7 +362,7 @@ export const Table = ({ columns, data, options, checkboxs, checkboxReadOnly = fa
                                                         else if (v.value == "attendance")
                                                             return (<span key={i} className="material-symbols-outlined tableBtnLightBlue"
                                                                 onClick={() => v.onclick && v.onclick(obj, i)}>
-                                                                list_alt_check
+                                                                {v.icon || "list_alt_check"}
                                                             </span>)
                                                         else if (v.value == "present")
                                                             return (<span key={i} title={v.title} className="material-symbols-outlined tableBtnGreen"
@@ -379,7 +386,7 @@ export const Table = ({ columns, data, options, checkboxs, checkboxReadOnly = fa
                                                             </span>)
                                                         else if (v.value == "finalExams")
                                                             return (<span key={i} className="material-symbols-outlined tableBtnLightPurple"
-                                                                onClick={v.onclick ? v.onclick : undefined}>
+                                                                onClick={() => v.onclick && v.onclick(obj, i)}>
                                                                 table_restaurant
                                                             </span>)
                                                         // MEJORARLO ------------------------------------------------------------

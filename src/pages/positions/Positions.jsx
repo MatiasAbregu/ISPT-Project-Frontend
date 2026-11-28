@@ -5,7 +5,7 @@ import { Footer } from "../../components/Footer";
 import { Sidebar } from "../../components/Sidebar";
 import { PositionModal } from "./PositionModal";
 import { ContactModal } from "../modals/ContactModal";
-import toast from "react-hot-toast";
+import toast from '../../utils/toast';
 import { AddExistentPersonModal } from "../modals/AddExistentPersonModal";
 import PositionService from "../../services/positions/PositionService";
 import { ObservationModal } from "../modals/ObservationModal";

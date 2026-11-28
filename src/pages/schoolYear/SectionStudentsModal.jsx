@@ -7,7 +7,7 @@ import '../../styles/pages/schoolYear/SchoolYearModal.css'
 import { ComboControl } from '../../components/ComboControl'
 import CareersService from '../../services/careers/CareersService'
 import CurriculumService from '../../services/careers/CurriculumService'
-import toast from 'react-hot-toast'
+import toast from '../../utils/toast'
 import { useParams } from 'react-router';
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'

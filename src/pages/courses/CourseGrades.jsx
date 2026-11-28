@@ -6,7 +6,7 @@ import { Sidebar } from '../../components/Sidebar';
 import '../../styles/pages/courses/CourseGrades.css';
 import { PathInfo } from '../../components/PathInfo';
 import { useParams } from 'react-router-dom';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 import EvaluationsCourse from '../../services/courses/EvaluationsCourse';
 
 export const CourseGrades = () => {

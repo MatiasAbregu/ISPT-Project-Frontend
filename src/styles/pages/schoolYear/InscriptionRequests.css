@@ -34,7 +34,10 @@
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
     margin: 24px 0 30px;
+    padding-right: 24px;
 }
 
 .inscriptionRequestStudent {
@@ -64,4 +67,27 @@
 .emptyInscriptionRequests {
     margin: 32px 0;
     text-align: center;
+}
+
+.inscriptionDecisionStatus {
+    display: inline-block;
+    min-width: 92px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.inscriptionDecisionStatus-0 {
+    background-color: #f0c64b;
+    color: #392d0d;
+}
+
+.inscriptionDecisionStatus-1 {
+    background-color: #10b723;
+    color: white;
+}
+
+.inscriptionDecisionStatus-2 {
+    background-color: #bb2525;
+    color: white;
 }

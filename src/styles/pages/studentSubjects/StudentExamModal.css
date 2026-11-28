@@ -11,16 +11,20 @@
     margin-bottom: 20px;
 }
 
-.studentExamModal span.close {
+.studentExamModal button.close {
     position: absolute;
     color: white;
     right: 30px;
     top: 30px;
+    padding: 0;
     cursor: pointer;
+    border: 0;
+    background: transparent;
+    font-size: 28px;
     transition: color .3s ease, transform .3s ease;
 }
 
-.studentExamModal span.close:hover {
+.studentExamModal button.close:hover {
     color: #cb2b2b;
     transform: scale(1.3) rotateZ(180deg);
 }
@@ -40,8 +44,8 @@
 .examCardContainer {
     border: 3px solid #6f2c7e;
     border-radius: 20px;
-    padding: 50px;
-    width: 40%;
+    padding: 32px;
+    width: min(680px, 85%);
     justify-self: center;
     align-self: center;
 }
@@ -75,19 +79,71 @@
     color: #666;
 }
 
+.studentExamModal .examCard .pendiente {
+    border: 3px solid #6f2c7e;
+    background-color: #f5eefa;
+    color: #6f2c7e;
+}
+
 .studentExamModal .examInfo {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    color: #6f2c7e;
+}
+
+.studentExamModal .examInfo span,
+.studentExamModal .examInfo li,
+.studentExamModal .examInfo strong {
+    color: #6f2c7e;
 }
 
 .studentExamModal .examInfo div {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     font-size: 0.95rem;
+    gap: 18px;
+}
+
+.studentExamModal .examInfo .examTribunal {
+    align-items: flex-start;
+}
+
+.studentExamModal .examTribunal ul {
+    display: grid;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: right;
+}
+
+.studentExamModal .studentExamEmpty {
+    margin: 0;
+    color: #6f2c7e;
+    text-align: center;
 }
 
 .studentExamModal .label {
     font-weight: 600;
     margin-right: 10px;
+}
+
+@media (max-width: 700px) {
+    .studentExamModal .examCard {
+        width: 94%;
+        padding: 24px 12px;
+    }
+
+    .examCardContainer {
+        width: 92%;
+        padding: 22px 16px;
+    }
+
+    .studentExamModal .examInfo div {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
 }

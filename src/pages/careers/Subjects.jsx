@@ -10,7 +10,7 @@ import '../../styles/pages/careers/Subjects.css';
 import SubjectService from '../../services/careers/SubjectsService';
 import { useParams } from 'react-router';
 import { useNavigate } from 'react-router-dom';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 
 export const Subjects = () => {
 

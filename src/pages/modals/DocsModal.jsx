@@ -6,7 +6,7 @@ import { Table } from '../../components/Table';
 import { ComboControl } from '../../components/ComboControl';
 import DocsYUP from "../../schemas/students/DocsYUP";
 import DocsService from '../../services/students/DocsService';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 
 import '../../styles/pages/modals/DocsModal.css'
 import { UserContext } from '../../context/UserProvider';

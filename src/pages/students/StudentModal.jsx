@@ -8,7 +8,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import PersonYUP from '../../schemas/person-schemas/PersonYUP'
 import StudentService from '../../services/students/StudentService'
 import { UserContext } from '../../context/UserProvider'
-import toast from 'react-hot-toast'
+import toast from '../../utils/toast'
 
 import '../../styles/pages/students/StudentModal.css'
 

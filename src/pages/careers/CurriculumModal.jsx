@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import CurriculumService from '../../services/careers/CurriculumService'
 import { DateControl } from '../../components/DateControl'
-import toast from 'react-hot-toast'
+import toast from '../../utils/toast'
 import { useContext } from 'react'
 import { UserContext } from '../../context/UserProvider'
 

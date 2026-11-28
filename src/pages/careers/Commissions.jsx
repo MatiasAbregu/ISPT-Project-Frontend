@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import { useContext } from 'react';
 import { UserContext } from '../../context/UserProvider';
 import DivisionTemplateService from '../../services/careers/DivisionTemplateService';
-import toast from 'react-hot-toast'
+import toast from '../../utils/toast'
 import '../../styles/pages/careers/Commissions.css';
 
 export const Commissions = () => {

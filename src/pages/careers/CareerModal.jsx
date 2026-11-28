@@ -6,7 +6,7 @@ import CareerYUP from '../../schemas/careers/CareerYUP'
 import { set, useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import CareersService from '../../services/careers/CareersService'
-import toast from 'react-hot-toast'
+import toast from '../../utils/toast'
 import { useContext } from 'react'
 import { UserContext } from '../../context/UserProvider'
 

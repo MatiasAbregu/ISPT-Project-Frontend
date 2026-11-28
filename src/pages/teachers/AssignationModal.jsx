@@ -10,7 +10,7 @@ import TeacherService from '../../services/teachers/TeacherService'
 import TeacherAssignationYUP from '../../schemas/teachers/TeacherAssignationYUP'
 
 import '../../styles/pages/teachers/AssignationModal.css'
-import toast from 'react-hot-toast'
+import toast from '../../utils/toast'
 import TeacherAssignationService from '../../services/teachers/TeacherAssignationService'
 
 export const AssignationModal = ({ setModal, typeModal, teacherDivisionId = 0, getAllTeachersByDivision, divisionId }) => {

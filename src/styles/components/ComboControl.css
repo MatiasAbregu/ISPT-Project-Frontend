@@ -96,6 +96,40 @@
     color: white;
 }
 
+.comboControlOptionsPortal {
+    position: fixed;
+    min-width: 6.5dvw;
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: white;
+    border-radius: 2vh;
+    box-shadow: 0 0 5px gray;
+}
+
+.comboControlOptionsPortal .options {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-height: 30vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.comboControlOptionsPortal .options p {
+    width: 100%;
+    margin: 0;
+    padding: 1.6dvh 0;
+    color: #6f2c7e;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.comboControlOptionsPortal .options p:hover {
+    background-color: #6f2c7e;
+    color: white;
+}
+
 .comboControl.errorInput {
     border: 3px solid red !important;
     border-radius: 7vh;

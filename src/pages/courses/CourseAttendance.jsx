@@ -7,7 +7,7 @@ import '../../styles/pages/courses/CourseAttendance.css';
 import { PathInfo } from '../../components/PathInfo';
 import { useNavigate, useParams } from 'react-router-dom';
 import TeacherCourses from '../../services/courses/TeacherCourses';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 import { CourseAttendanceModal } from './CourseAttendanceModal';
 
 export const CourseAttendance = () => {

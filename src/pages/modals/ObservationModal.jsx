@@ -7,7 +7,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import ObservationYUP from '../../schemas/person-schemas/ObservationYUP';
 import TeacherObservationYUP from '../../schemas/teachers/TeacherDivisionObservationYUP';
 import { UserContext } from '../../context/UserProvider';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 import TeacherAssignationService from '../../services/teachers/TeacherAssignationService';
 
 export const ObservationModal = ({ setModal, sendTo, requestId }) => {

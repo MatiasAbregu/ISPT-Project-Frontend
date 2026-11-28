@@ -7,7 +7,7 @@ import { UserContext } from '../../context/UserProvider';
 import { IEFIModal } from './IEFIModal';
 import '../../styles/pages/exams/ExamDates.css';
 import IEFIService from '../../services/exams/IEFIService';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 
 export const IEFIs = () => {
     const [modal, setModal] = useState(false);

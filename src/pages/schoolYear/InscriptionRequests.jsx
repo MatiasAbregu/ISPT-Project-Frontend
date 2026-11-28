@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import toast from 'react-hot-toast';
+import toast from '../../utils/toast';
 import { Sidebar } from '../../components/Sidebar';
 import { Footer } from '../../components/Footer';
 import { PathInfo } from '../../components/PathInfo';
@@ -66,9 +66,7 @@ export const InscriptionRequests = () => {
                     Estado de las solicitudes
                 </ComboControl>
             </div>
-            {loading ? <p className="emptyInscriptionRequests">Cargando solicitudes...</p> : visibleRequests.length === 0 ? <p className="emptyInscriptionRequests">
-                {requestView === 'pending' ? 'No hay solicitudes pendientes.' : 'No hay solicitudes completadas.'}
-            </p> :
+            {loading ? <p className="emptyInscriptionRequests">Cargando solicitudes...</p> :
                 <Table
                     columns={[
                         { name: 'Legajo', width: 150 },
