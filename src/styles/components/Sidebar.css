@@ -103,6 +103,35 @@
     padding-top: 16px;
 }
 
+.sidebarAccessibilityButton {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 11px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .12);
+    color: white;
+    font-size: .9rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.sidebarAccessibilityButton:hover {
+    background: white;
+    color: #6f2c7e;
+}
+
+.sidebarAccessibilityButton .material-symbols-outlined {
+    flex: 0 0 auto;
+    font-size: 23px;
+}
+
 .sidebarUserCard,
 .sidebarLogout {
     display: flex;
@@ -177,6 +206,7 @@
 
 .sidebar.collapsed .sidebarToggleLabel,
 .sidebar.collapsed .sidebarUserText,
+.sidebar.collapsed .sidebarAccessibilityButton > span:last-child,
 .sidebar.collapsed .sidebarLogout > span:last-child {
     display: none;
 }
@@ -209,6 +239,13 @@
 
 .sidebar.collapsed .sidebarUserCard,
 .sidebar.collapsed .sidebarLogout {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+}
+
+.sidebar.collapsed .sidebarAccessibilityButton {
     justify-content: center;
     width: 44px;
     height: 44px;
@@ -268,6 +305,11 @@
         width: auto;
     }
 
+    .sidebarAccessibilityButton {
+        order: -1;
+        flex: 1 0 100%;
+    }
+
     .sidebarToggle,
     .sidebar.collapsed .sidebarToggle {
         display: flex;
@@ -322,6 +364,7 @@
     }
 
     .sidebar.collapsed .sidebarUserText,
+    .sidebar.collapsed .sidebarAccessibilityButton > span:last-child,
     .sidebar.collapsed .sidebarLogout > span:last-child {
         display: flex;
     }
@@ -334,6 +377,13 @@
     .sidebar.collapsed .sidebarLogout {
         justify-content: flex-start;
         width: auto;
+        height: auto;
+        padding: 12px;
+    }
+
+    .sidebar.collapsed .sidebarAccessibilityButton {
+        justify-content: flex-start;
+        width: 100%;
         height: auto;
         padding: 12px;
     }

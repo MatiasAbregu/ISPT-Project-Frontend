@@ -14,10 +14,32 @@ export const ContactModal = ({ setModal, personId }) => {
   const [contactId, setContactId] = useState();
   const { user } = useContext(UserContext);
 
-  const { register, handleSubmit, formState: { errors }, reset } = useForm({
+  const { register, handleSubmit, formState: { errors }, reset, getValues, setError, clearErrors } = useForm({
     resolver: yupResolver(ContactYUP),
     shouldUnregister: false
   });
+
+  const validateEmailOnBlur = () => {
+    const value = getValues("email") ?? "";
+    const atIndex = value.indexOf("@");
+    if (!value) {
+      if (errors.email?.type === "email-domain") clearErrors("email");
+      return;
+    }
+    if (atIndex < 1 || atIndex !== value.lastIndexOf("@")) {
+      setError("email", { type: "email-domain", message: "El email debe contener un @ válido" });
+      return;
+    }
+    const domain = value.slice(atIndex + 1);
+    const extension = domain.split(".").pop();
+    if (!domain.includes(".") || !/^[A-Za-z]{2,}$/.test(extension)) {
+      setError("email", { type: "email-domain", message: "El dominio debe tener una extensión válida después del punto (al menos 2 letras)" });
+    } else if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(value)) {
+      setError("email", { type: "email-domain", message: "Ingrese un formato de correo válido" });
+    } else {
+      clearErrors("email");
+    }
+  };
 
   useEffect(() => {
     if (personId != 0) getContact(personId);
@@ -80,20 +102,20 @@ export const ContactModal = ({ setModal, personId }) => {
       <span className="material-symbols-outlined close" onClick={() => setModal(false)}>cancel</span>
       <h4>Contacto</h4>
       <div className="contactFormContainer">
-        <form onSubmit={handleSubmit(updateContact, e => console.log(e))}>
-          <InputControl type={"email"} icon={"email"} register={register} data={"email"} readonly={!showEdit} error={errors.email}>
-            Correo electrónico de la persona
+        <form onSubmit={handleSubmit(updateContact, validationErrors => toast.error(Object.values(validationErrors).map(error => error?.message).find(Boolean) ?? "Revisá los datos ingresados."))}>
+          <InputControl type={"email"} icon={"email"} register={register} data={"email"} readonly={!showEdit} error={errors.email} onBlur={validateEmailOnBlur}>
+            Correo electrónico de la persona *
           </InputControl>
           <InputControl type={"tel"} icon={"phone"} register={register} data={"phoneNumber"} readonly={!showEdit}
-            error={errors.phoneNumber}>
+            error={errors.phoneNumber} sanitize={value => value.replace(/\D/g, "")}>
             Número de celular de la persona
           </InputControl>
           <InputControl type={"tel"} icon={"local_hospital"} register={register} data={"emergencyNumber"} readonly={!showEdit}
-            error={errors.emergencyNumber}>
+            error={errors.emergencyNumber} sanitize={value => value.replace(/\D/g, "")}>
             Número del contacto de emergencia
           </InputControl>
           <InputControl type={"text"} icon={"person"} register={register} data={"contactNameEmergency"} readonly={!showEdit}
-            error={errors.contactNameEmergency}>
+            error={errors.contactNameEmergency} sanitize={value => value.replace(/[^\p{L}\p{M} ]/gu, "")}>
             Persona asociada al contacto de emergencia
           </InputControl>
           <div className='buttonContainer'>

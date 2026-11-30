@@ -4,7 +4,7 @@ import { FilterContext } from "../context/FilterProvider";
 
 export const InputControl = ({ children, type, icon, register,
     data, error, setValue, watch, typeCheckbox, className, readonly, checked, onclick,
-    value, onChange, min, max, step, ariaLabel }) => {
+    value, onChange, min, max, step, ariaLabel, sanitize, maxLength, onBlur, invalidCharacters, onInvalidInput }) => {
     const { searchTerm, setSearchTerm } = useContext(FilterContext);
 
     if (type == "search") {
@@ -63,6 +63,22 @@ export const InputControl = ({ children, type, icon, register,
     }
     else if (type !== "checkbox") {
         const input = useRef();
+        const registration = typeof register == "function" ? register(data) : {};
+        const handleInputChange = (event) => {
+            const input = event.target;
+            const caretPosition = input.selectionStart;
+            if (typeof sanitize === "function") {
+                const originalValue = input.value;
+                const sanitized = sanitize(originalValue);
+                if (sanitized !== originalValue) {
+                    if (invalidCharacters?.test(originalValue)) onInvalidInput?.(event);
+                    const sanitizedPrefix = sanitize(originalValue.slice(0, caretPosition));
+                    input.value = sanitized;
+                    requestAnimationFrame(() => input.setSelectionRange(sanitizedPrefix.length, sanitizedPrefix.length));
+                }
+            }
+            registration.onChange?.(event);
+        };
 
         if (type == "number") {
             return (
@@ -92,7 +108,9 @@ export const InputControl = ({ children, type, icon, register,
                     <label>{children}</label>
                     <div>
                         <span className="material-symbols-outlined">{icon}</span>
-                        <input type={type} placeholder=" " readOnly={readonly} ref={input} {...typeof register == "function" ? register(data) : {}} />
+                    <input type={type} placeholder=" " readOnly={readonly} maxLength={maxLength} ref={input}
+                        {...registration} onChange={handleInputChange}
+                        onBlur={(event) => { registration.onBlur?.(event); onBlur?.(event); }} />
                     </div>
                 </div>
                 {error ? <p className="errorInputMsg">{error.message}</p> : undefined}

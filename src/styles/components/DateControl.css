@@ -77,6 +77,26 @@
     cursor: pointer;
 }
 
+.dateControl .clearDate {
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: center;
+    align-items: center;
+    margin: 1%;
+    padding: 1%;
+    border: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    color: #6f2c7e;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.dateControl .clearDate:hover {
+    color: #cb2b2b;
+}
+
 .dateControl .labelInformative {
     position: absolute;
     top: -35px;

@@ -99,9 +99,8 @@ export const ScheduleTemplateModal = ({ setModal, typeModal, scheduleTemplateId,
             <h4>{typeModal === "add" ? "Crear plantilla de horario" : "Editar plantilla de horario"}</h4>
             <div className="scheduleTemplateFormContainer">
                 <form className="scheduleTemplateForm" onSubmit={handleSubmit(onSubmit, (errors) => console.log(errors))}>
-                    <ComboControl key={1} options={daysOfWeek} icon={"history_edu"} data={"Day"} getValues={getValues} value={watch("Day")} setOption={(value) => {
-                        setValue("Day", value);
-                    }}>
+                    <ComboControl key={1} options={daysOfWeek} icon={"history_edu"} data={"Day"} getValues={getValues}
+                        value={watch("Day")} setValue={setValue} clearErrors={clearErrors}>
                         Seleccione un día
                     </ComboControl>
                     <TimeControl key={2} icon={"schedule"} setValue={setValue} clearErrors={clearErrors} error={errors.StartTime} getValues={getValues} value={watch("StartTime")} data="StartTime">

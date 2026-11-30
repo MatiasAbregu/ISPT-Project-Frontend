@@ -103,7 +103,7 @@ export const Courses = () => {
                         }
                     ]}
                     options={[
-                        { value: "eye", onclick: (obj) => { navigate(`/cursos/${obj.divisionId}/alumnos`) } },
+                        { value: "eye", onclick: (obj) => { navigate(`/cursos/${obj.divisionId}/estudiantes`) } },
                         {
                             value: "schedule", onclick: async (obj) => {
                                 const schedules = await getSchedules(obj.divisionId);
@@ -118,7 +118,7 @@ export const Courses = () => {
                         { value: "lock", onclick: (obj) => closeDivision(obj), title: "Cerrar curso" }
                     ]}
                     data={data}
-                    hiddenColumns={["divisionId", "isClosed"]}
+                    hiddenColumns={["divisionId", "isClosed", "curriculum"]}
                     showId={false} />
                 <Footer />
             </div>

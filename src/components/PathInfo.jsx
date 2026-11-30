@@ -12,7 +12,7 @@ export const PathInfo = ({}) => {
         evaluaciones: "Evaluaciones",
         "mesas-examenes": "Mesas de Exámenes",
         notas: "Notas",
-        alumnos: "Alumnos",
+        alumnos: "Estudiantes",
         asistencia: "Asistencia",
         "mis-materias": "Espacios curriculares",
         "inscripciones-examenes": "Inscripciones a exámenes",

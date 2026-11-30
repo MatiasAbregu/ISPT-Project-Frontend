@@ -101,6 +101,7 @@ function App() {
 
         <Route path='/docentes' element={<Teachers />} />
         <Route path='/cursos' element={<Courses />} />
+        <Route path='/cursos/:id/estudiantes' element={<CourseDetail />} />
         <Route path='/cursos/:id/alumnos' element={<CourseDetail />} />
         <Route path='/cursos/:id/evaluaciones' element={<CourseEvaluations />} />
         <Route path='/cursos/:id/evaluaciones/:evaluationId/notas' element={<CourseGrades />} />

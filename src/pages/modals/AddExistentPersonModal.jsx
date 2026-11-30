@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { InputControl } from '../../components/InputControl'
 import { ComboControl } from '../../components/ComboControl'
 import PersonWithCUILYUP from '../../schemas/person-schemas/PersonWithCUILYUP'
@@ -13,13 +13,35 @@ import toast from '../../utils/toast'
 
 export const AddExistentPersonModal = ({ setModal, typeModal, getAll }) => {
 
-    const { register, handleSubmit, formState: { errors }, setValue, getValues, clearErrors, reset, watch } = useForm({
+    const { register, handleSubmit, formState: { errors }, setValue, getValues, clearErrors, reset, watch, setError } = useForm({
         resolver: yupResolver(PersonWithCUILYUP(typeModal == "position" ? true : false)),
         shouldUnregister: false
     });
 
+    const cuil = watch("cuil");
+    const previousCuil = useRef(cuil);
+
+    useEffect(() => {
+        const cuilChanged = previousCuil.current !== cuil;
+        previousCuil.current = cuil;
+        const digits = (cuil ?? "").replace(/\D/g, "");
+        const allowedPrefixes = ["20", "23", "24", "27"];
+        const prefixIsPossible = digits.length === 0 || (digits.length === 1
+            ? allowedPrefixes.some(prefix => prefix.startsWith(digits))
+            : allowedPrefixes.includes(digits.slice(0, 2)));
+
+        if (!prefixIsPossible) {
+            setError("cuil", { type: "cuil-prefix", message: "El prefijo del CUIL debe ser 20, 23, 24 o 27" });
+        } else if (errors.cuil?.type === "cuil-digit" && !cuilChanged) {
+            return;
+        } else if (["cuil-prefix", "cuil-digit", "matches"].includes(errors.cuil?.type)) {
+            clearErrors("cuil");
+        }
+    }, [cuil, setError, clearErrors, errors.cuil?.type]);
+
     const sendForm = async (data) => {
         let finalData = { ...data };
+        finalData.cuil = finalData.cuil.replace(/\D/g, "");
         if(typeModal == "teacher" || typeModal == "student") finalData.roleName = null;
         if (finalData.roleName == "Preceptor Auxiliar") finalData.roleName = "Preceptor_Auxiliar";
 
@@ -27,7 +49,7 @@ export const AddExistentPersonModal = ({ setModal, typeModal, getAll }) => {
             const res = typeModal == "teacher" ?
                 await TeacherService.addPersonInTeacher(finalData) :
                 typeModal == "student" ? await StudentService.addPersonInStudent(finalData) :
-                    await PositionService.addPersonInPosition(data);
+                    await PositionService.addPersonInPosition(finalData);
 
             if (res.data.statusCode >= 200 && res.data.statusCode < 300) {
                 toast.success(res.data.object);
@@ -61,8 +83,10 @@ export const AddExistentPersonModal = ({ setModal, typeModal, getAll }) => {
                     <p className='legend'>
                         (Esta ventana solo es para asignar un cargo a una persona ya registrada a partir de su CUIL <br /> en el sistema, ya sea en el apartado de docentes o estudiantes)
                     </p>}
-                <form onSubmit={handleSubmit(sendForm)}>
-                    <InputControl type={"text"} icon={"person"} register={register} data={"cuil"} error={errors.cuil} key={1}>
+                <form onSubmit={handleSubmit(sendForm, validationErrors => toast.error(Object.values(validationErrors).map(error => error?.message).find(Boolean) ?? "Revisá los datos ingresados."))}>
+                    <InputControl type={"text"} icon={"person"} register={register} data={"cuil"} error={errors.cuil}
+                        sanitize={value => { const digits = value.replace(/\D/g, "").slice(0, 11); return digits.length > 10 ? `${digits.slice(0, 2)}-${digits.slice(2, 10)}-${digits.slice(10)}` : digits.length > 2 ? `${digits.slice(0, 2)}-${digits.slice(2)}` : digits; }} invalidCharacters={/[^0-9-]/} onInvalidInput={() => setError("cuil", { type: "cuil-digit", message: "El CUIL y su dígito verificador solo admiten números del 0 al 9" })}
+                        maxLength={13} key={1}>
                         Ingrese el CUIL de la persona *
                     </InputControl>
                     {

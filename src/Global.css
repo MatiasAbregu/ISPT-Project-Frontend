@@ -11,6 +11,19 @@ body {
     flex-direction: column;
 }
 
+article[class$="Page"]:has(.table) {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+article[class$="Page"]:has(.table) > div[class$="PageContainer"] {
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+}
+
 .material-symbols-outlined {
     font-variation-settings:
         'FILL' 0,
@@ -221,8 +234,15 @@ button {
 
     .table th,
     .table td {
-        padding: 10px 8px;
         font-size: .84rem;
+    }
+
+    .table th {
+        padding: 10px 8px;
+    }
+
+    .table td {
+        padding: var(--table-cell-padding-y-mobile, 10px) 8px;
     }
 
     .optionsContainer {

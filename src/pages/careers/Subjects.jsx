@@ -110,6 +110,7 @@ export const Subjects = () => {
                             ]}
 
                             showId={false}
+                            hiddenColumns={["divisionCount"]}
 
                             data={data}
                         />

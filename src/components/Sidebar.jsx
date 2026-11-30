@@ -1,7 +1,10 @@
-import React, { useContext, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import '../styles/components/Sidebar.css'
 import { NavLink, useLocation, useNavigate } from 'react-router'
+import { createPortal } from 'react-dom';
 import { UserContext } from '../context/UserProvider';
+import { AccessibilitySettingsModal } from './AccessibilitySettingsModal';
+import { applyAccessibilitySettings, readAccessibilitySettings } from '../utils/accessibilitySettings';
 
 export const Sidebar = () => {
 
@@ -9,12 +12,27 @@ export const Sidebar = () => {
     const navigate = useNavigate();
     const { user, logout } = useContext(UserContext);
     const [isCollapsed, setIsCollapsed] = useState(false);
+    const [isAccessibilityOpen, setIsAccessibilityOpen] = useState(false);
+    const [accessibilitySettings, setAccessibilitySettings] = useState(readAccessibilitySettings);
     const roleLabels = {
         Directivo: "Administrador",
         Preceptor_Auxiliar: "Preceptor auxiliar",
     };
     const displayName = user?.username || user?.fullname || "Usuario";
     const displayRoles = user?.roles?.map(role => roleLabels[role] || role).join(", ") || "Sin rol";
+
+    useEffect(() => {
+        applyAccessibilitySettings(accessibilitySettings);
+    }, [accessibilitySettings]);
+
+    useEffect(() => {
+        if (!isAccessibilityOpen) return undefined;
+        const closeOnEscape = (event) => {
+            if (event.key === 'Escape') setIsAccessibilityOpen(false);
+        };
+        document.addEventListener('keydown', closeOnEscape);
+        return () => document.removeEventListener('keydown', closeOnEscape);
+    }, [isAccessibilityOpen]);
 
     const handleLogout = () => {
         logout();
@@ -136,6 +154,17 @@ export const Sidebar = () => {
                         : undefined
                 }
                 {user ? <div className="sidebarAccount">
+                    <button
+                        type="button"
+                        className="sidebarAccessibilityButton"
+                        title="Configuración de accesibilidad"
+                        aria-label="Abrir configuración de accesibilidad"
+                        aria-expanded={isAccessibilityOpen}
+                        onClick={() => setIsAccessibilityOpen(true)}
+                    >
+                        <span className="material-symbols-outlined" aria-hidden="true">settings</span>
+                        <span>Accesibilidad</span>
+                    </button>
                     <div className="sidebarUserCard" title={`${displayName} · ${displayRoles}`}>
                         <span className="material-symbols-outlined">person</span>
                         <span className="sidebarUserText">
@@ -149,6 +178,18 @@ export const Sidebar = () => {
                     </button>
                 </div> : null}
             </ul>
+            {isAccessibilityOpen && createPortal(
+                <div className="accessibilityModalOverlay" onMouseDown={(event) => {
+                    if (event.target === event.currentTarget) setIsAccessibilityOpen(false);
+                }}>
+                    <AccessibilitySettingsModal
+                        settings={accessibilitySettings}
+                        onChange={setAccessibilitySettings}
+                        onClose={() => setIsAccessibilityOpen(false)}
+                    />
+                </div>,
+                document.body
+            )}
         </div>
     )
 }

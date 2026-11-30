@@ -1,35 +1,57 @@
 import React, { useEffect, useState } from 'react'
 import '../../styles/pages/teachers/SubjectsAssignationsModal.css'
-import { InputControl } from '../../components/InputControl'
+import TeacherCourses from '../../services/courses/TeacherCourses'
+import toast from '../../utils/toast'
 
-export const SubjectsAssignationsModal = ({ setModal }) => {
+export const SubjectsAssignationsModal = ({ setModal, teacherId }) => {
+    const [subjects, setSubjects] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-    const [subjects, setSubjects] = useState([
-        { career: "Profesorado", subject: "Matemática I", al: "2026" },
-        { career: "Profesorado", subject: "Matemática II", al: "2026" }
-    ]);
+    useEffect(() => {
+        let active = true;
+
+        const loadSubjects = async () => {
+            try {
+                const response = await TeacherCourses.getCourses(teacherId);
+                if (active) setSubjects(response.data?.object ?? []);
+            } catch (error) {
+                if (active && error.response?.status !== 404) {
+                    toast.error(error.response?.data?.message || 'No se pudieron cargar las materias del docente.');
+                }
+                if (active) setSubjects([]);
+            } finally {
+                if (active) setLoading(false);
+            }
+        };
+
+        if (teacherId) loadSubjects();
+        else setLoading(false);
+
+        return () => { active = false; };
+    }, [teacherId]);
 
     return (
         <article className="subjectAssignationModal">
-            <span class="material-symbols-outlined close" onClick={() => setModal(false)}>cancel</span>
+            <span className="material-symbols-outlined close" onClick={() => setModal(false)}>cancel</span>
             <h4>Espacios curriculares dónde dicta clases el docente</h4>
             <div className="subjectAssignationFormContainer">
                 <form>
                     <div className='badge-container'>
-                        {subjects && subjects.length > 0 ?
+                        {loading ? <p>Cargando materias...</p> : subjects.length > 0 ?
                             subjects.map((v, k) => {
                                 return (
                                     <div className='cardSA' key={k}>
-                                        <span class="material-symbols-outlined icon">signature</span>
+                                        <span className="material-symbols-outlined icon">signature</span>
                                         <hr />
                                         <ul>
                                             <li><span className='underline'>Carrera</span>: {v.career}</li>
+                                            <li><span className='underline'>Plan de estudio</span>: {v.curriculum || 'No especificado'}</li>
                                             <li><span className='underline'>Espacio curricular</span>: {v.subject}</li>
-                                            <li><span className='underline'>Año lectivo</span>: {v.al}</li>
+                                            <li><span className='underline'>Año lectivo</span>: {v.schoolYear}</li>
                                         </ul>
                                     </div>);
                             })
-                            : <p>Aún no hay títulos registrados a esta persona.</p>}
+                            : <p className="emptySubjectsMessage">Este docente no tiene materias asignadas.</p>}
                     </div>
                 </form>
             </div>

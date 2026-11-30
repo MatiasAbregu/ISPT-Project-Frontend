@@ -23,17 +23,22 @@
 .table td {
     border-right: .5px solid #a3a3a3;
     border-bottom: .5px solid #a3a3a3;
-    padding: 2% 0;
     overflow: hidden;
 }
 
 .table th {
+    padding: 2% 0;
+    font-size: calc(1em + 3px);
     color: white;
     background: linear-gradient(90deg, #8e44b0, #8034a3);
     position: relative;
 }
 
 .table td {
+    padding: var(--table-cell-padding-y, 18px) 6px;
+    line-height: 1.2;
+    vertical-align: middle;
+    font-size: calc(1em + 2px);
     background-color: white;
 }
 

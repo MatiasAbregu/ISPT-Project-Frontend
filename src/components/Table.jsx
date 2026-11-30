@@ -128,8 +128,20 @@ export const Table = ({ columns, data, options, checkboxs, checkboxReadOnly = fa
             const rowHeight = table.querySelector("tbody tr")?.getBoundingClientRect().height ?? 0;
             if (rowHeight <= 0) return;
 
-            // Reservar espacio para la paginación, el margen inferior y el footer.
-            const availableHeight = window.innerHeight - tableTop - headerHeight - 90;
+            const page = table.closest("article[class$='Page']");
+            const pageBottom = page?.getBoundingClientRect().bottom ?? window.innerHeight;
+            const footerTop = Math.min(
+                page?.querySelector("footer")?.getBoundingClientRect().top ?? pageBottom,
+                pageBottom
+            );
+            const pagination = table.parentElement?.querySelector(".tablePagination");
+            const paginationHeight = pagination?.getBoundingClientRect().height ?? 0;
+            const paginationMarginBottom = pagination
+                ? Number.parseFloat(window.getComputedStyle(pagination).marginBottom) || 0
+                : 0;
+            const tableMarginBottom = Number.parseFloat(window.getComputedStyle(table).marginBottom) || 0;
+            const availableHeight = footerTop - tableTop - headerHeight - paginationHeight
+                - paginationMarginBottom - tableMarginBottom - 8;
             const rowsThatFit = Math.max(1, Math.floor(availableHeight / rowHeight));
             setPageSize(previous => previous === rowsThatFit ? previous : rowsThatFit);
         };
@@ -335,7 +347,7 @@ export const Table = ({ columns, data, options, checkboxs, checkboxReadOnly = fa
                                                             )
                                                         else if (v.value == "subjectsTeacher")
                                                             return (<span key={i} className="material-symbols-outlined tableBtnGreen"
-                                                                onClick={v.onclick ? v.onclick : undefined}>
+                                                                onClick={() => v.onclick && v.onclick(obj, i)}>
                                                                 co_present
                                                             </span>);
                                                         else if (v.value == "exams")

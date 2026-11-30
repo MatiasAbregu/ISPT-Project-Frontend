@@ -109,8 +109,8 @@ export const Teachers = () => {
                 }
               },
               {
-                value: "subjectsTeacher", onclick: () => {
-                  setTypeModal(<SubjectsAssignationsModal setModal={setModal} typeModal={3} />);
+                value: "subjectsTeacher", onclick: (obj) => {
+                  setTypeModal(<SubjectsAssignationsModal setModal={setModal} teacherId={obj.id} />);
                   setModal(true);
                 }
               },

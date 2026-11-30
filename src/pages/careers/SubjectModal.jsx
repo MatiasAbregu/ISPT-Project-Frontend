@@ -21,7 +21,9 @@ export const SubjectModal = ({ setModal, typeModal, curriculumId, subjectId, get
     const [step, setStep] = useState(0);
 
 
-    const { register, handleSubmit, formState: { errors }, setValue, getValues, reset } = useForm({ resolver: yupResolver(SubjectYUP) });
+    const { register, handleSubmit, formState: { errors }, setValue, getValues, reset, watch } = useForm({ resolver: yupResolver(SubjectYUP) });
+    const formatValue = watch("Format");
+    const typeValue = watch("Type");
 
     useEffect(() => {
         if (typeModal === "add" || !subjectId) return;
@@ -118,7 +120,7 @@ export const SubjectModal = ({ setModal, typeModal, curriculumId, subjectId, get
                                 <>
                                     <ComboControl icon={"signature"}
                                         options={[{ key: 1, value: "Asignatura" }, { key: 2, value: "Seminario" }]}
-                                        setValue={setValue} data={"Format"} register={register} error={errors.Format} getValues={getValues} key={4} readOnly={isView}>
+                                        setValue={setValue} data={"Format"} value={formatValue} register={register} error={errors.Format} getValues={getValues} key={4} readOnly={isView}>
                                         Seleccione tipo de espacio curricular *
                                     </ComboControl>
                                     <ComboControl icon={"signature"}
@@ -127,7 +129,7 @@ export const SubjectModal = ({ setModal, typeModal, curriculumId, subjectId, get
                                             { key: 2, value: "Bimestral" },
                                             { key: 3, value: "Cuatrimestral" }
                                         ]}
-                                        setValue={setValue} data={"Type"} register={register} error={errors.Type} getValues={getValues} key={5} readOnly={isView}>
+                                        setValue={setValue} data={"Type"} value={typeValue} register={register} error={errors.Type} getValues={getValues} key={5} readOnly={isView}>
                                         Seleccione tipo de cursado *
                                     </ComboControl>
                                     <InputControl type={"number"} icon={"nest_clock_farsight_analog"} key={6}

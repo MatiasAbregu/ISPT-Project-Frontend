@@ -155,7 +155,7 @@ export const AssignationModal = ({ setModal, typeModal, teacherDivisionId = 0, g
                                 </DateControl>
                                 <DateControl icon={"schedule"} readOnly={typeModal == 2 ? true : false}
                                     setValue={setValue} data={"endDate"} value={watch("endDate")} getValues={getValues}
-                                    error={errors.endDate} clearErrors={clearErrors} key={4}>
+                                    error={errors.endDate} clearErrors={clearErrors} clearable key={4}>
                                     Fecha de fin
                                 </DateControl>
                             </>

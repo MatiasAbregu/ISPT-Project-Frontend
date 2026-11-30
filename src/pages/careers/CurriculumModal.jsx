@@ -13,7 +13,7 @@ import '../../styles/pages/careers/CurriculumModal.css'
 
 export const CurriculumModal = ({ setModal, typeModal, careerId, curriculumId, getByCareerId }) => {
 
-    const { register, handleSubmit, setValue, getValues, formState: { errors }, reset, watch } =
+    const { register, handleSubmit, setValue, getValues, clearErrors, formState: { errors }, reset, watch } =
         useForm({ resolver: yupResolver(CurriculumYUP) })
     const { user } = useContext(UserContext);
 
@@ -96,18 +96,18 @@ export const CurriculumModal = ({ setModal, typeModal, careerId, curriculumId, g
             <div className="curriculumFormContainer">
                 <form className="curriculumForm" onSubmit={handleSubmit(onSubmit, (errors) => console.log(errors))}>
                     <InputControl label={"Plan de estudio"} icon={"contract_edit"} data={"Resolution"} register={register} error={errors.Resolution}>
-                        Ingrese la resolución
+                        Ingrese la resolución *
                     </InputControl>
                     <InputControl label={"Duración"} icon={"timer"} type={"number"} data={"Duration"}
                         register={register} error={errors.Duration}>
-                        Ingrese la duración
+                        Ingrese la duración *
                     </InputControl>
                     <DateControl icon={"calendar_month"} data={"VigencyDate"} register={register} error={errors.VigencyDate}
                         setValue={setValue} getValues={getValues} value={watch("VigencyDate")}>
                         Seleccione la fecha en que entro en vigencia el plan *
                     </DateControl>
                     <DateControl icon={"calendar_month"} data={"EndDate"} register={register} error={errors.EndDate}
-                        setValue={setValue} getValues={getValues} value={watch("EndDate")}>
+                        setValue={setValue} getValues={getValues} value={watch("EndDate")} clearErrors={clearErrors} clearable>
                         Seleccione la fecha de fin del plan
                     </DateControl>
                     <button type="submit" className="add-button">

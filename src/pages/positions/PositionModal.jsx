@@ -30,10 +30,57 @@ export const PositionModal = ({ setModal, typeModal, personId = 0, getAllPersona
     const countryInitialized = useRef(false);
     const { user } = useContext(UserContext);
 
-    const { register, handleSubmit, formState: { errors }, setValue, getValues, clearErrors, reset, watch } = useForm({
+    const { register, handleSubmit, formState: { errors }, setValue, getValues, clearErrors, reset, watch, setError } = useForm({
         resolver: yupResolver(StrictPersonYUP),
         shouldUnregister: false
     });
+
+    const documentNumber = watch("documentNumber");
+    const cuil = watch("cuil");
+    const previousCuil = useRef(cuil);
+
+    useEffect(() => {
+        const cuilChanged = previousCuil.current !== cuil;
+        previousCuil.current = cuil;
+        const digits = (cuil ?? "").replace(/\D/g, "");
+        const allowedPrefixes = ["20", "23", "24", "27"];
+        const prefix = digits.slice(0, 2);
+        const prefixIsPossible = digits.length === 0 || (digits.length === 1
+            ? allowedPrefixes.some(allowed => allowed.startsWith(digits))
+            : allowedPrefixes.includes(prefix));
+
+        if (!prefixIsPossible) {
+            setError("cuil", { type: "cuil-prefix", message: "El prefijo del CUIL debe ser 20, 23, 24 o 27" });
+        } else if (/^(20|23|24|27)\d{9}$/.test(digits) && /^\d{8}$/.test(documentNumber ?? "") && digits.slice(2, 10) !== String(documentNumber)) {
+            setError("cuil", { type: "cuil-dni", message: "Los 8 dígitos centrales del CUIL deben coincidir con el DNI" });
+        } else if (errors.cuil?.type === "cuil-digit" && !cuilChanged) {
+            return;
+        } else if (["cuil-dni", "cuil-prefix", "cuil-digit", "matches"].includes(errors.cuil?.type)) {
+            clearErrors("cuil");
+        }
+    }, [cuil, documentNumber, setError, clearErrors, errors.cuil?.type]);
+
+    const validateEmailOnBlur = () => {
+        const value = getValues("contactDTO.email") ?? "";
+        const atIndex = value.indexOf("@");
+        if (!value) {
+            if (errors.contactDTO?.email?.type === "email-domain") clearErrors("contactDTO.email");
+            return;
+        }
+        if (atIndex < 1 || atIndex !== value.lastIndexOf("@")) {
+            setError("contactDTO.email", { type: "email-domain", message: "El email debe contener un @ válido" });
+            return;
+        }
+        const domain = value.slice(atIndex + 1);
+        const extension = domain.split(".").pop();
+        if (!domain.includes(".") || !/^[A-Za-z]{2,}$/.test(extension)) {
+            setError("contactDTO.email", { type: "email-domain", message: "El dominio debe tener una extensión válida después del punto (al menos 2 letras)" });
+        } else if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(value)) {
+            setError("contactDTO.email", { type: "email-domain", message: "Ingrese un formato de correo válido" });
+        } else {
+            clearErrors("contactDTO.email");
+        }
+    };
 
     const handleCountryChange = (country) => {
         if (countryInitialized.current && countrySelected !== country) {
@@ -64,6 +111,8 @@ export const PositionModal = ({ setModal, typeModal, personId = 0, getAllPersona
                 Id: personId
             }
         }
+
+        if (finalData?.cuil) finalData.cuil = finalData.cuil.replace(/\D/g, "");
 
         if (finalData.roleName == "Preceptor Auxiliar") finalData.roleName = "Preceptor_Auxiliar";
 
@@ -138,19 +187,19 @@ export const PositionModal = ({ setModal, typeModal, personId = 0, getAllPersona
                 <p className="arrow" onClick={() => {
                     if (step > 0) setStep(prev => prev - 1);
                 }}>&lt;</p>
-                <form onSubmit={handleSubmit(createOrUpdatePosition, (e) => console.log(e))}>
+                <form onSubmit={handleSubmit(createOrUpdatePosition, (validationErrors) => toast.error(Object.values(validationErrors).flatMap(error => error?.message ? [error.message] : Object.values(error ?? {}).map(child => child?.message).filter(Boolean))[0] ?? "Revisá los datos ingresados."))}>
                     {
                         step == 0 ?
-                            <><InputControl type={"text"} icon={"person"} register={register} data={"firstname"} key={1}
+                            <><InputControl type={"text"} icon={"person"} register={register} data={"firstname"} sanitize={value => value.replace(/[^\p{L}\p{M} ]/gu, "")} key={1}
                                 error={errors.firstname} readonly={typeModal == 2 ? true : false}>
                                 Ingrese el nombre *
                             </InputControl>
-                                <InputControl type={"text"} icon={"person"} register={register} data={"lastname"} key={2}
+                                <InputControl type={"text"} icon={"person"} register={register} data={"lastname"} sanitize={value => value.replace(/[^\p{L}\p{M} ]/gu, "")} key={2}
                                     error={errors.lastname} readonly={typeModal == 2 ? true : false}>
                                     Ingrese el apellido *
                                 </InputControl>
-                                <DateControl icon={"cake"} setValue={setValue} data={"birthdate"} value={watch("birthdate")} getValues={getValues} key={3}
-                                    error={errors.birthdate} clearErrors={clearErrors} readOnly={typeModal == 2 ? true : false}>
+                                <DateControl icon={"cake"} setValue={setValue} data={"birthdate"} value={watch("birthdate")} getValues={getValues} yearRange={50} key={3}
+                                    error={errors.birthdate} clearErrors={clearErrors} readOnly={typeModal == 2 ? true : false} deferErrorUntilBlur>
                                     Seleccione la fecha de nacimiento *
                                 </DateControl>
                                 <ComboControl icon={"diversity_1"} clearErrors={clearErrors} readOnly={typeModal == 2 ? true : false}
@@ -172,11 +221,11 @@ export const PositionModal = ({ setModal, typeModal, personId = 0, getAllPersona
                                         readOnly={typeModal == 2 ? true : false} value={watch("typeDocument")}>
                                         Seleccione el tipo de documento *
                                     </ComboControl>
-                                    <InputControl type={"text"} icon={"id_card"} register={register} data={"documentNumber"} key={7}
+                                    <InputControl type={"text"} icon={"id_card"} register={register} data={"documentNumber"} sanitize={value => value.replace(/\D/g, "").slice(0, 8)} maxLength={8} key={7}
                                         error={errors.documentNumber} readonly={typeModal == 2 ? true : false}>
                                         Ingrese el N° de documento *
                                     </InputControl>
-                                    <InputControl type={"text"} icon={"id_card"} register={register} data={"cuil"} key={8}
+                                    <InputControl type={"text"} icon={"id_card"} register={register} data={"cuil"} sanitize={value => { const digits = value.replace(/\D/g, "").slice(0, 11); return digits.length > 10 ? `${digits.slice(0, 2)}-${digits.slice(2, 10)}-${digits.slice(10)}` : digits.length > 2 ? `${digits.slice(0, 2)}-${digits.slice(2)}` : digits; }} invalidCharacters={/[^0-9-]/} onInvalidInput={() => setError("cuil", { type: "cuil-digit", message: "El CUIL y su dígito verificador solo admiten números del 0 al 9" })} maxLength={13} key={8}
                                         readonly={typeModal == 2 ? true : false} error={errors.cuil}>
                                         Ingrese el CUIL *
                                     </InputControl>
@@ -203,16 +252,16 @@ export const PositionModal = ({ setModal, typeModal, personId = 0, getAllPersona
                                     </>
                                     : step == 3 ?
                                         <>
-                                            <InputControl type={"tel"} icon={"phone"} key={13} register={register} readonly={typeModal == 2 ? true : false} data={"contactDTO.phoneNumber"} error={errors.contactDTO?.phoneNumber}>
-                                                Ingrese el número de celular
-                                            </InputControl>
-                                            <InputControl type={"email"} icon={"email"} key={14} register={register} readonly={typeModal == 2 ? true : false} data={"contactDTO.email"} error={errors.contactDTO?.email}>
+                                            <InputControl type={"email"} icon={"email"} key={13} register={register} readonly={typeModal == 2 ? true : false} data={"contactDTO.email"} error={errors.contactDTO?.email} onBlur={validateEmailOnBlur}>
                                                 Ingrese el correo electrónico *
                                             </InputControl>
-                                            <InputControl type={"tel"} icon={"local_hospital"} key={15} register={register} readonly={typeModal == 2 ? true : false} data={"contactDTO.emergencyNumber"} error={errors.contactDTO?.emergencyNumber}>
+                                            <InputControl type={"tel"} icon={"phone"} key={14} register={register} readonly={typeModal == 2 ? true : false} data={"contactDTO.phoneNumber"} sanitize={value => value.replace(/\D/g, "")} error={errors.contactDTO?.phoneNumber}>
+                                                Ingrese el número de celular
+                                            </InputControl>
+                                            <InputControl type={"tel"} icon={"local_hospital"} key={15} register={register} readonly={typeModal == 2 ? true : false} data={"contactDTO.emergencyNumber"} sanitize={value => value.replace(/\D/g, "")} error={errors.contactDTO?.emergencyNumber}>
                                                 Ingrese el número de emergencias
                                             </InputControl>
-                                            <InputControl type={"text"} icon={"person"} key={16} register={register} readonly={typeModal == 2 ? true : false} data={"contactDTO.contactNameEmergency"} error={errors.contactDTO?.contactNameEmergency}>
+                                            <InputControl type={"text"} icon={"person"} key={16} register={register} readonly={typeModal == 2 ? true : false} data={"contactDTO.contactNameEmergency"} sanitize={value => value.replace(/[^\p{L}\p{M} ]/gu, "")} error={errors.contactDTO?.contactNameEmergency}>
                                                 Ingrese nombre/parentesco del contacto de emergencia
                                             </InputControl>
                                         </> : step == 4 ?

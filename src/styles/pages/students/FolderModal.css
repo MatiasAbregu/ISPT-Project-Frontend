@@ -55,6 +55,13 @@
     padding-bottom: 55px;
 }
 
+.folderModal form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
 .folderModal .inputControl,
 .folderModal .comboControl {
     margin-top: 50px;
@@ -166,8 +173,18 @@
 
 .btnContainer {
     display: flex;
-    width: 60dvw;
-    justify-content: space-evenly;
+    box-sizing: border-box;
+    width: calc(60dvw + 2dvw + 4px);
+    gap: 12px;
+}
+
+.folderModal .btnContainer > button {
+    box-sizing: border-box;
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    align-self: stretch !important;
+    justify-content: center;
 }
 
 .folderModal .add-button:hover,

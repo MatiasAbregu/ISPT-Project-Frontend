@@ -44,7 +44,7 @@ export const SchoolYearSubjects = () => {
     }
 
 
-    const tableData = data.map(({ code, type, duration, isCorrelative, ...rest }) => rest);
+    const tableData = data.map(({ code, format, type, duration, isCorrelative, ...rest }) => rest);
 
     return (
         <article className='schoolYearSubjectsPage'>
@@ -66,7 +66,7 @@ export const SchoolYearSubjects = () => {
                             width: 80
                         },
                         {
-                            name: "Cantidad de comisiones",
+                            name: "Cantidad de divisiones",
                             width: 80
                         }
                     ]}

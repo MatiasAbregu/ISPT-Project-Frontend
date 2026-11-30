@@ -7,6 +7,18 @@ class TeacherCoursesService {
         return api.get(`/teacher-courses/${teacherId}`);
     }
 
+    getStudents(divisionId) {
+        return api.get(`/teacher-courses/${divisionId}/students`);
+    }
+
+    getFileDivisionObservation(fileDivisionId) {
+        return api.get(`/teacher-courses/students/${fileDivisionId}/observation`);
+    }
+
+    updateFileDivisionObservation(data) {
+        return api.put('/teacher-courses/students/observation', data);
+    }
+
     getSchedules(divisionId) {
         return api.get(`/teacher-courses/schedules/${divisionId}`);
     }

@@ -1,0 +1,167 @@
+.accessibilityModalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 20px;
+    background: rgb(0 0 0 / 65%);
+}
+
+.accessibilitySettingsModal {
+    position: relative;
+    box-sizing: border-box;
+    width: min(100%, 520px);
+    padding: 36px;
+    border: 2px solid #6f2c7e;
+    border-radius: 18px;
+    background: white;
+    color: #302237;
+    box-shadow: 0 12px 40px rgb(0 0 0 / 28%);
+}
+
+.accessibilitySettingsModal h2 {
+    margin: 0 40px 28px 0;
+    color: #6f2c7e;
+    font-size: 1.35rem;
+}
+
+.accessibilitySettingsClose {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: block;
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #6f2c7e;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color .3s ease, transform .3s ease;
+}
+
+.accessibilitySettingsClose:hover {
+    color: #cb2b2b;
+    transform: scale(1.3) rotateZ(180deg);
+}
+
+.accessibilitySettingField {
+    display: flex;
+    flex-direction: column;
+    margin: 20px 0;
+    color: #3e3342;
+    font-size: 1rem;
+}
+
+.accessibilitySettingsModal .accessibilitySettingField .comboControl {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    border: 2px solid #6f2c7e;
+    border-radius: 24px;
+    background: white;
+    color: #302237;
+}
+
+.accessibilitySettingsModal .accessibilitySettingField .comboControl label {
+    color: #6f2c7e;
+    font-size: .95rem;
+}
+
+.accessibilitySettingsModal .accessibilitySettingField .comboControl .labelInformative {
+    top: -25px;
+}
+
+.accessibilitySettingsModal .accessibilitySettingField .comboControl .icon {
+    color: white;
+}
+
+.accessibilitySettingsModal .checkControl {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    margin: 20px 0;
+    color: #6f2c7e;
+    font-size: 1rem;
+}
+
+.accessibilitySettingsActions {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.accessibilitySettingsActions button {
+    min-height: 44px;
+    padding: 8px 16px;
+    align-items: center;
+    font-family: "Prompt", sans-serif;
+    font-size: .88rem;
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+}
+
+.accessibilitySettingsActions .add-button {
+    display: flex;
+    justify-content: center;
+    flex: 1 1 0;
+    border: 2px solid #6f2c7e;
+    border-radius: 20px;
+    background: white !important;
+    color: #6f2c7e !important;
+}
+
+.accessibilitySettingsActions .add-button:hover {
+    background: #2dca2d !important;
+    border-color: #2dca2d;
+    color: white !important;
+}
+
+.accessibilitySettingsActions .cancel-button {
+    display: flex;
+    justify-content: center;
+    flex: 1 1 0;
+    width: auto;
+    border: 2px solid #6f2c7e;
+    border-radius: 20px;
+}
+
+.accessibilitySettingsActions .cancel-button:hover {
+    background: #bb2525;
+    border-color: #bb2525;
+    color: white;
+}
+
+.accessibilitySettingsModal :focus-visible {
+    outline: 3px solid #e29613;
+    outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+    .accessibilitySettingsModal {
+        padding: 28px 24px;
+    }
+
+    .accessibilitySettingsActions button {
+        flex: 1 1 0;
+        padding-inline: 8px;
+    }
+}
+
+body.accessibility-reduced-motion *,
+body.accessibility-reduced-motion *::before,
+body.accessibility-reduced-motion *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+}

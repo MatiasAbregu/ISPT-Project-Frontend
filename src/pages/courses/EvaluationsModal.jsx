@@ -19,6 +19,7 @@ export const EvaluationsModal = ({ setModal, divisionId, getAllEvaluations }) =>
         handleSubmit,
         setValue,
         getValues,
+        watch,
         clearErrors,
         formState: { errors }
     } = useForm({
@@ -80,6 +81,7 @@ export const EvaluationsModal = ({ setModal, divisionId, getAllEvaluations }) =>
                         data={"type"}
                         setValue={setValue}
                         getValues={getValues}
+                        value={watch("type")}
                         clearErrors={clearErrors}
                         error={errors.type}
                         returnKey={true}
