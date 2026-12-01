@@ -85,7 +85,7 @@ export const SchoolYearSections = () => {
                     options={[
                         { value: "eye", onclick: (obj) => { navigate(`/${ciclosLectivosSlug}/${id}/${espaciosCurricularesSlug}/${idSubject}/divisiones:${obj.name}/${obj.id}/estudiantes`) } },
                         { value: "schedule", onclick: (obj) => { navigate(`/${ciclosLectivosSlug}/${id}/${espaciosCurricularesSlug}/${idSubject}/divisiones:${obj.name}/${obj.id}/horarios`) }},
-                        { value: "iefi", onclick: (obj) => { navigate(`/${ciclosLectivosSlug}/${id}/${espaciosCurricularesSlug}/${idSubject}/divisiones:${obj.name}/${obj.id}/iefi`) } },
+                        { value: "iefi", show: (obj) => obj.isClosed, onclick: (obj) => { navigate(`/${ciclosLectivosSlug}/${id}/${espaciosCurricularesSlug}/${idSubject}/divisiones:${obj.name}/${obj.id}/iefi`) } },
                         ...(user?.roles?.includes("Directivo") ? [{
                             value: "unlock",
                             title: "Desbloquear cursado",

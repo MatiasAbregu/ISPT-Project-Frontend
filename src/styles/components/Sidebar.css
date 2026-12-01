@@ -95,12 +95,20 @@
 }
 
 .sidebarAccount {
+    position: absolute;
+    z-index: 30;
+    bottom: 16px;
+    left: 10px;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 0;
     width: calc(100% - 20px);
-    margin: auto 10px 16px;
-    padding-top: 16px;
+    margin: 0;
+    padding: 5px;
+    border: 1px solid rgba(255, 255, 255, .38);
+    border-radius: 13px;
+    background: #6f2c7e;
+    box-sizing: border-box;
 }
 
 .sidebarAccessibilityButton {
@@ -111,10 +119,10 @@
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    padding: 12px;
-    border: 1px solid rgba(255, 255, 255, .55);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, .12);
+    padding: 9px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
     color: white;
     font-size: .9rem;
     text-align: left;
@@ -125,6 +133,10 @@
 .sidebarAccessibilityButton:hover {
     background: white;
     color: #6f2c7e;
+}
+
+.sidebarAccount.expanded .sidebarAccessibilityButton {
+    border-bottom: 1px solid rgba(255, 255, 255, .2);
 }
 
 .sidebarAccessibilityButton .material-symbols-outlined {
@@ -140,11 +152,141 @@
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    padding: 12px;
-    border: 1px solid rgba(255, 255, 255, .35);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, .12);
+    padding: 9px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
     color: white;
+}
+
+.sidebarUserCard {
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Teachers', cursive;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.sidebarAccount.expanded .sidebarAccountToggle {
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, .24);
+    border-radius: 8px 8px 0 0;
+}
+
+.sidebarAccountToggle:hover {
+    background: white;
+    color: #6f2c7e;
+}
+
+.sidebarAccountToggle:hover .sidebarUserText strong,
+.sidebarAccountToggle:hover .sidebarUserText small {
+    color: #6f2c7e;
+}
+
+.sidebarAccountToggle:hover > .material-symbols-outlined {
+    transform: scale(1.4);
+}
+
+.sidebarAccountChevron {
+    flex: 0 0 auto;
+    margin-left: auto;
+    font-size: 21px;
+    transition: transform .2s ease;
+}
+
+.sidebarAccount.expanded .sidebarAccountChevron {
+    transform: rotate(180deg);
+}
+
+.sidebarRoleSwitcher {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 9px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    font-family: 'Teachers', cursive;
+    font-size: .9rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.sidebarRoleSwitcher:hover {
+    background: white;
+    color: #6f2c7e;
+}
+
+.sidebarRoleSwitcher > .material-symbols-outlined {
+    flex: 0 0 auto;
+    font-size: 23px;
+    transition: transform .2s ease;
+}
+
+.sidebarRoleSwitcher:hover > .material-symbols-outlined {
+    transform: scale(1.15);
+}
+
+.sidebarRoleSwitcher .sidebarRoleArrow {
+    margin-left: auto;
+}
+
+.sidebarRoleMenu {
+    box-sizing: border-box;
+    max-height: min(360px, calc(100dvh - 16px));
+    padding: 8px;
+    overflow-y: auto;
+    border: 1px solid #e8ddee;
+    border-radius: 12px;
+    background: #fff;
+    opacity: 1;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .24);
+    color: #6f2c7e;
+}
+
+.sidebarRoleMenu > strong {
+    display: block;
+    padding: 8px 10px;
+    font-family: 'Prompt', sans-serif;
+    font-size: .88rem;
+}
+
+.sidebarRoleMenu > button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+    color: #6f2c7e;
+    font-family: 'Teachers', cursive;
+    font-size: .9rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.sidebarRoleMenu > button:hover,
+.sidebarRoleMenu > button.selected {
+    background: #f3eafa;
+    color: #6f2c7e;
+}
+
+.sidebarRoleMenu > button:hover span,
+.sidebarRoleMenu > button.selected span {
+    color: #6f2c7e;
+}
+
+.sidebarRoleMenu > button .material-symbols-outlined {
+    font-size: 20px;
 }
 
 .sidebarUserCard > .material-symbols-outlined,
@@ -185,6 +327,11 @@
     transition: background-color .2s ease, color .2s ease;
 }
 
+.sidebarAccount .sidebarLogout:hover {
+    background: #c62828;
+    color: white;
+}
+
 .sidebarLogout:hover {
     background: #c62828;
     border-color: #c62828;
@@ -206,6 +353,7 @@
 
 .sidebar.collapsed .sidebarToggleLabel,
 .sidebar.collapsed .sidebarUserText,
+.sidebar.collapsed .sidebarAccountChevron,
 .sidebar.collapsed .sidebarAccessibilityButton > span:last-child,
 .sidebar.collapsed .sidebarLogout > span:last-child {
     display: none;
@@ -235,6 +383,7 @@
 
 .sidebar.collapsed .sidebarAccount {
     align-items: center;
+    padding: 4px;
 }
 
 .sidebar.collapsed .sidebarUserCard,
@@ -243,6 +392,18 @@
     width: 44px;
     height: 44px;
     padding: 8px;
+}
+
+.sidebar.collapsed .sidebarRoleSwitcher {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+}
+
+.sidebar.collapsed .sidebarRoleSwitcher > span:not(.material-symbols-outlined),
+.sidebar.collapsed .sidebarRoleSwitcher .sidebarRoleArrow {
+    display: none;
 }
 
 .sidebar.collapsed .sidebarAccessibilityButton {
@@ -291,23 +452,26 @@
     }
 
     .sidebarAccount {
+        position: relative;
+        bottom: auto;
+        left: auto;
         grid-column: 1 / -1;
-        flex-direction: row;
+        flex-direction: column;
         align-items: stretch;
         width: 100%;
         margin: 5px 0 0;
-        padding-top: 5px;
     }
 
     .sidebarUserCard,
     .sidebarLogout {
-        flex: 1 1 0;
+        flex: none;
         width: auto;
     }
 
     .sidebarAccessibilityButton {
-        order: -1;
-        flex: 1 0 100%;
+        order: 0;
+        flex: none;
+        width: 100%;
     }
 
     .sidebarToggle,

@@ -29,6 +29,42 @@
     text-align: center;
 }
 
+.inscriptionRegistrationClosedMessage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    align-self: center;
+    box-sizing: border-box;
+    max-width: min(900px, calc(100% - 32px));
+    margin: 0 16px 20px;
+    padding: 12px 18px;
+    border: 2px solid #d9b7e5;
+    border-radius: 12px;
+    background: #f5eafa;
+    color: #6f2c7e;
+    text-align: left;
+}
+
+.inscriptionRegistrationClosedIcon {
+    display: flex;
+    flex: 0 0 28px;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    border-radius: 50%;
+    background: #6f2c7e;
+    color: #fff;
+    font-size: 19px;
+    line-height: 1;
+}
+
+.inscriptionRegistrationClosedMessage > span:last-child {
+    line-height: 1.4;
+}
+
 .inscriptionRequestsControls {
     display: flex;
     flex-wrap: wrap;

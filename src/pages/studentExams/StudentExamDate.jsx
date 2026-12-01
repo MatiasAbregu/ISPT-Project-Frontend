@@ -30,21 +30,26 @@ export const StudentExamDate = () => {
     const loadOptions = useCallback(async () => {
         try {
             const response = await FinalExamService.getStudentOptions(fileDivisionId);
-            setExams((response.data?.object ?? []).map(exam => ({
-                ...exam,
-                dateLabel: formatDate(exam.date ?? exam.Date),
-                timeLabel: formatTime(exam.time ?? exam.Time),
-                subjectName: exam.subjectName ?? exam.SubjectName,
-                studentCondition: exam.studentCondition ?? exam.StudentCondition,
-                isRegistered: exam.isRegistered ?? exam.IsRegistered ?? false,
-                isBlockedByAnotherTurn: exam.isBlockedByAnotherTurn ?? exam.IsBlockedByAnotherTurn ?? false,
-                registrationBlockMessage: exam.registrationBlockMessage ?? exam.RegistrationBlockMessage,
-                registeredFileDivisionId: exam.registeredFileDivisionId ?? exam.RegisteredFileDivisionId,
-                tribunal: (exam.tribunal ?? exam.Tribunal ?? []).map(member => ({
-                    position: member.position ?? member.Position,
-                    fullName: member.fullName ?? member.FullName
-                }))
-            })));
+            setExams((response.data?.object ?? []).map(exam => {
+                const studentCondition = exam.studentCondition ?? exam.StudentCondition;
+                const normalizedCondition = String(studentCondition ?? '').replace(/\s/g, '').toLowerCase();
+                return {
+                    ...exam,
+                    dateLabel: formatDate(exam.date ?? exam.Date),
+                    timeLabel: formatTime(exam.time ?? exam.Time),
+                    subjectName: exam.subjectName ?? exam.SubjectName,
+                    studentCondition: normalizedCondition === 'sincursar' ? 'Libre' : studentCondition,
+                    isRegistered: exam.isRegistered ?? exam.IsRegistered ?? false,
+                    isRegistrationClosed: exam.isRegistrationClosed ?? exam.IsRegistrationClosed ?? false,
+                    isBlockedByAnotherTurn: exam.isBlockedByAnotherTurn ?? exam.IsBlockedByAnotherTurn ?? false,
+                    registrationBlockMessage: exam.registrationBlockMessage ?? exam.RegistrationBlockMessage,
+                    registeredFileDivisionId: exam.registeredFileDivisionId ?? exam.RegisteredFileDivisionId,
+                    tribunal: (exam.tribunal ?? exam.Tribunal ?? []).map(member => ({
+                        position: member.position ?? member.Position,
+                        fullName: member.fullName ?? member.FullName
+                    }))
+                };
+            }));
         } catch (error) {
             toast.error(getErrorMessage(error, 'No se pudieron cargar las fechas de examen.'));
             setExams([]);

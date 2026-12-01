@@ -21,7 +21,7 @@ export const ExamCard = ({ exam, onRegister, onCancel, onBlockedClick }) => (
         </section>
         {exam.isRegistered
             ? <button type="button" className="cancel-button" onClick={() => onCancel(exam.id, exam.registeredFileDivisionId)}>Cancelar inscripción</button>
-            : exam.isBlockedByAnotherTurn
+            : exam.isBlockedByAnotherTurn || exam.isRegistrationClosed
                 ? <button type="button" className="register-button blocked" aria-disabled="true"
                     title={exam.registrationBlockMessage || "Cancelá tu inscripción actual para elegir otro turno"} onClick={() => onBlockedClick(exam)}>
                     Inscribirse

@@ -26,6 +26,7 @@ export const InscriptionRequestDetail = () => {
     const [savedDecisions, setSavedDecisions] = useState({});
     const [saving, setSaving] = useState(false);
     const [loading, setLoading] = useState(true);
+    const [isRegistrationClosed, setIsRegistrationClosed] = useState(false);
 
     useEffect(() => {
         document.title = 'ISPT - Detalle de solicitud de inscripción';
@@ -35,6 +36,7 @@ export const InscriptionRequestDetail = () => {
                 const rows = response.data?.object ?? [];
                 setRequests(rows);
                 const student = rows.find(item => String(item.fileCurriculumId) === String(fileCurriculumId));
+                setIsRegistrationClosed(Boolean(student?.isRegistrationClosed ?? student?.IsRegistrationClosed));
                 const initial = Object.fromEntries((student?.divisions ?? []).map(item => [item.fileDivisionId, item.status]));
                 setDecisions(initial);
                 setSavedDecisions(initial);
@@ -55,10 +57,12 @@ export const InscriptionRequestDetail = () => {
     [divisions, decisions, savedDecisions]);
 
     const setDecision = (fileDivisionId, status) => {
+        if (isRegistrationClosed) return;
         setDecisions(current => ({ ...current, [fileDivisionId]: status }));
     };
 
     const setDecisionForAll = status => {
+        if (isRegistrationClosed) return;
         setDecisions(current => ({
             ...current,
             ...Object.fromEntries(divisions.map(item => [item.fileDivisionId, status]))
@@ -66,6 +70,7 @@ export const InscriptionRequestDetail = () => {
     };
 
     const saveDecisions = async () => {
+        if (isRegistrationClosed) return;
         if (changedDecisions.length === 0) {
             navigate(`/${ciclosLectivosSlug}/${schoolYearId}/solicitudes-inscripcion`);
             return;
@@ -99,13 +104,17 @@ export const InscriptionRequestDetail = () => {
             <PathInfo />
             {loading ? <p className="emptyInscriptionRequests">Cargando solicitud...</p> : !student ? <p className="emptyInscriptionRequests">No se encontró la solicitud de este estudiante.</p> : <>
                 <h2 className="inscriptionRequestStudentTitle">Legajo {student.fileCode} - {student.lastName}, {student.firstName}</h2>
+                {isRegistrationClosed && <p className="inscriptionRegistrationClosedMessage">
+                    <span className="material-symbols-outlined inscriptionRegistrationClosedIcon" aria-hidden="true">info</span>
+                    <span>El período de inscripción ha finalizado.</span>
+                </p>}
                 <Table
                     columns={[
                         { name: 'Espacio curricular', width: 280 },
                         { name: 'División', width: 180 },
                         { name: 'Estado', width: 160 }
                     ]}
-                    options={[
+                    options={isRegistrationClosed ? undefined : [
                         { value: 'absent', title: 'Rechazar', onclick: item => setDecision(item.fileDivisionId, REJECTED) },
                         { value: 'present', title: 'Aceptar', onclick: item => setDecision(item.fileDivisionId, ACCEPTED) },
                         { value: 'resetDecision', title: 'Cancelar decisión', show: item => item.decisionStatus !== PENDING, onclick: item => setDecision(item.fileDivisionId, PENDING) }
@@ -116,7 +125,7 @@ export const InscriptionRequestDetail = () => {
                         ? <span className={`inscriptionDecisionStatus inscriptionDecisionStatus-${row.decisionStatus}`}>{value}</span>
                         : undefined}
                 />
-                <div className="inscriptionRequestsControls">
+                {!isRegistrationClosed && <div className="inscriptionRequestsControls">
                     <button type="button" className="add-button acceptAllButton" disabled={saving || divisions.length === 0} onClick={() => setDecisionForAll(ACCEPTED)}>
                         Aceptar todas
                     </button>
@@ -126,7 +135,7 @@ export const InscriptionRequestDetail = () => {
                     <button type="button" className="add-button saveInscriptionDecisionsButton" disabled={saving || divisions.length === 0} onClick={saveDecisions}>
                         {saving ? 'Guardando...' : 'Guardar cambios'}
                     </button>
-                </div>
+                    </div>}
             </>}
             <Footer />
         </div>

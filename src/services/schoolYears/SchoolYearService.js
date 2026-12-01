@@ -19,6 +19,9 @@ async create(data){
     return api.post(`/schoolyears`, data);
 }
     //PUT
+async updateRegistrationDates(id, data){
+    return api.put(`/schoolyears/${id}/registration-dates`, data);
+}
     //DELETE
 }
 

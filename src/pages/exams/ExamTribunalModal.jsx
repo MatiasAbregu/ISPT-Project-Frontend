@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo, useCallback } from 'react'
-import { ComboControl } from '../../components/ComboControl'
+import { SearchComboControl } from '../../components/SearchComboControl'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import TribunalFinalExamYUP from '../../schemas/exams/TribunalFinalExamYUP'
@@ -33,38 +33,55 @@ export const ExamTribunalModal = ({ setModal, setData, initialData = {}, readOnl
     const getAllPersonal = async () => {
         try {
             setLoading(true);
+            const [teachersResult, positionsResult] = await Promise.allSettled([
+                TeacherService.getAllTeachers(),
+                PositionService.getAllPersonal()
+            ]);
             const uniquePersonalMap = new Map();
 
-            const resTeachers = await TeacherService.getAllTeachers();
-            if (resTeachers.data?.statusCode >= 200 && resTeachers.data?.statusCode < 300) {
-                resTeachers.data.object.forEach(element => {
-                    const personKey = element.personId ?? element.id ?? element.teacherId;
-                    if (element.documentNumber && !uniquePersonalMap.has(element.documentNumber)) {
-                        uniquePersonalMap.set(element.documentNumber, {
-                            key: Number(personKey),
-                            value: `${element.firstname} ${element.lastname} | DNI: ${element.documentNumber}`
-                        });
-                    }
-                });
-            }
+            const addPeople = (response, kind) => {
+                if (response?.data?.statusCode < 200 || response?.data?.statusCode >= 300) return;
+                (response.data.object ?? []).forEach(person => {
+                    const personId = Number(person.personId ?? person.PersonId ?? person.id ?? person.Id
+                        ?? person.teacherId ?? person.TeacherId ?? person.personalId ?? person.PersonalId);
+                    const documentNumber = person.documentNumber ?? person.DocumentNumber;
+                    if (!Number.isFinite(personId) || personId <= 0) return;
 
-            const resPersonal = await PositionService.getAllPersonal();
-            if (resPersonal.data?.statusCode >= 200 && resPersonal.data?.statusCode < 300) {
-                resPersonal.data.object.forEach(element => {
-                    const personKey = element.personId ?? element.id ?? element.personalId;
-                    if (element.documentNumber && !uniquePersonalMap.has(element.documentNumber)) {
-                        uniquePersonalMap.set(element.documentNumber, {
-                            key: Number(personKey),
-                            value: `${element.firstname} ${element.lastname} | DNI: ${element.documentNumber}`
-                        });
-                    }
+                    const firstName = person.firstname ?? person.Firstname ?? '';
+                    const lastName = person.lastname ?? person.Lastname ?? '';
+                    const roleName = person.roleName ?? person.RoleName;
+                    const key = `person-${personId}`;
+                    const existing = uniquePersonalMap.get(key);
+                    const roles = new Set(existing?.roles ?? []);
+                    roles.add(kind === 'teacher' ? 'Docente' : (roleName || 'Persona con cargo'));
+                    uniquePersonalMap.set(key, {
+                        key: personId,
+                        firstName: existing?.firstName || firstName,
+                        lastName: existing?.lastName || lastName,
+                        documentNumber: existing?.documentNumber || documentNumber,
+                        roles
+                    });
                 });
-            }
+            };
 
-            setDataPersonal(Array.from(uniquePersonalMap.values()));
+            if (teachersResult.status === 'fulfilled') addPeople(teachersResult.value, 'teacher');
+            if (positionsResult.status === 'fulfilled') addPeople(positionsResult.value, 'position');
+
+            setDataPersonal(Array.from(uniquePersonalMap.values()).map(person => ({
+                key: person.key,
+                value: `${person.lastName}, ${person.firstName}${person.documentNumber ? ` | DNI: ${person.documentNumber}` : ''} | ${Array.from(person.roles).join(' · ')}`
+            })).sort((a, b) => a.value.localeCompare(b.value, 'es')));
+
+            if (teachersResult.status === 'rejected' && positionsResult.status === 'rejected') {
+                toast.error('No se pudieron cargar docentes ni personas con cargo para el tribunal.');
+            } else if (teachersResult.status === 'rejected' || positionsResult.status === 'rejected') {
+                toast.error('No se pudo cargar una de las listas de integrantes del tribunal.');
+            }
         } catch (error) {
             if (error.response?.data) {
                 toast.error(error.response.data.message);
+            } else {
+                toast.error('No se pudieron cargar los integrantes del tribunal.');
             }
         } finally {
             setLoading(false);
@@ -134,7 +151,7 @@ export const ExamTribunalModal = ({ setModal, setData, initialData = {}, readOnl
     return (
         <form className='formTribunal' onSubmit={handleSubmit(onSubmit, (errors) => console.log(errors))}>
             <span className="material-symbols-outlined back" onClick={() => setModal(false)}>arrow_back</span>
-            <ComboControl
+            <SearchComboControl
                 icon={"person"}
                 options={presidentOptions}
                 returnKey={true}
@@ -144,8 +161,8 @@ export const ExamTribunalModal = ({ setModal, setData, initialData = {}, readOnl
                 readOnly={readOnly}
             >
                 Seleccione el titular de la mesa *
-            </ComboControl>
-            <ComboControl
+            </SearchComboControl>
+            <SearchComboControl
                 icon={"person"}
                 options={vocal1Options}
                 returnKey={true}
@@ -155,8 +172,8 @@ export const ExamTribunalModal = ({ setModal, setData, initialData = {}, readOnl
                 readOnly={readOnly}
             >
                 Seleccione el responsable vocal N°1 de la mesa
-            </ComboControl>
-            <ComboControl
+            </SearchComboControl>
+            <SearchComboControl
                 icon={"person"}
                 options={vocal2Options}
                 returnKey={true}
@@ -166,7 +183,7 @@ export const ExamTribunalModal = ({ setModal, setData, initialData = {}, readOnl
                 readOnly={readOnly}
             >
                 Seleccione el responsable vocal N°2 de la mesa
-            </ComboControl>
+            </SearchComboControl>
             {
                 !readOnly ?
                     <div className='btn-box'>

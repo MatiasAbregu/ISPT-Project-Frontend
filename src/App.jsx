@@ -44,6 +44,7 @@ import { injectAuthFunctions } from './services/api'
 import { Toaster } from 'react-hot-toast'
 import { News } from './pages/news/News'
 import { FilterProvider } from './context/FilterProvider'
+import { NotFound } from './pages/NotFound'
 
 function App() {
   const { getToken, refreshToken } = useContext(UserContext);
@@ -69,9 +70,9 @@ function App() {
 
         <Route path='/inscripciones-carreras' element={<Enrollments />} />
         <Route path='/inscripciones-carreras/:curriculumId/espacios-curriculares/:schoolYearNumber' element={<EnrollmentSubjects />} />
-        <Route path='/mis-materias' element={<StudentSubjects />} />
-        <Route path='/mis-materias/:id/evaluaciones' element={<StudentEvaluations />} />
-        <Route path='/mis-materias/:id/iefi' element={<IEFIDivision />} />
+        <Route path='/mis-espacios-curriculares' element={<StudentSubjects />} />
+        <Route path='/mis-espacios-curriculares/:id/evaluaciones' element={<StudentEvaluations />} />
+        <Route path='/mis-espacios-curriculares/:id/iefi' element={<IEFIDivision />} />
 
         <Route path='/inscripciones-examenes' element={<ExamRegistrations />} />
         <Route path='/inscripciones-examenes/:id/fechas' element={<StudentExamDate />} />
@@ -87,7 +88,7 @@ function App() {
         <Route path='/:ciclosLectivosSlug/:id/:espaciosCurricularesSlug/:idSubject/:divisionesSlug/:idSection/horarios' element={<SectionSchedules />} />
         <Route path='/:ciclosLectivosSlug/:id/:espaciosCurricularesSlug/:idSubject/:divisionesSlug/:idSection/iefi' element={<IEFIDivision />} />
 
-        <Route path='/alumnos-riesgo' element={<StudentsInDanger />} />
+        <Route path='/estudiantes-en-riesgo' element={<StudentsInDanger />} />
 
         <Route path='/carreras' element={<Careers />} />
         <Route path='/:carreraSlug/:id/plan-de-estudio' element={<Curriculum />} />
@@ -115,6 +116,7 @@ function App() {
         <Route path='/asistencias-cursos' element={<Attendance />} />
         <Route path='/asistencias-cursos/:id/asistencia' element={<CourseAttendance />} />
         <Route path='/asistencias-cursos/:id/asistencia/:fecha' element={<DailyAttendance />} />
+        <Route path='*' element={<NotFound />} />
         </Route>
         </Routes>
       </FilterProvider>

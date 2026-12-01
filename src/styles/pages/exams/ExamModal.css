@@ -47,6 +47,7 @@
 .examFormContainer .inputControl,
 .examFormContainer .dateControl,
 .examFormContainer .comboControl,
+.examFormContainer .searchComboControl,
 .examFormContainer .textareaControl {
     margin-top: 50px;
     border: 3px solid #6f2c7e;
@@ -54,7 +55,8 @@
 }
 
 .examFormContainer .dateControl,
-.examFormContainer .comboControl {
+.examFormContainer .comboControl,
+.examFormContainer .searchComboControl {
     margin-top: 55px;
 }
 

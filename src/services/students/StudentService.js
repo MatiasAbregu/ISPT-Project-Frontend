@@ -15,6 +15,10 @@ class StudentService {
         return api.get(`/student-courses/student-files/${fileId}/courses`);
     }
 
+    extendRegularity(fileDivisionId, newExpirationDate) {
+        return api.put(`/student-courses/file-divisions/${fileDivisionId}/regularity`, { newExpirationDate });
+    }
+
     getMySubjects() {
         return api.get("/students/my-subjects");
     }
@@ -29,6 +33,14 @@ class StudentService {
 
     getStudentsBySchoolYearId(schoolYearId) {
         return api.get(`/students/school-year/${schoolYearId}`)
+    }
+
+    getStudentsInDanger() {
+        return api.get('/students/in-danger');
+    }
+
+    updateStudentRiskStatus(fileDivisionId, fileCurriculumId, status) {
+        return api.put('/students/in-danger/status', { fileDivisionId, fileCurriculumId, status });
     }
 
     // POST

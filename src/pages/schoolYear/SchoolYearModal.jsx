@@ -13,15 +13,15 @@ import toast from '../../utils/toast'
 import { UserContext } from '../../context/UserProvider'
 
 export const SchoolYearModal = ({ setModal, getAll }) => {
-    const { register, handleSubmit, formState: { errors }, reset, setValue, watch, getValues } = useForm({ 
-        resolver: yupResolver(SchoolYearYUP) 
+    const { register, handleSubmit, formState: { errors }, reset, setValue, watch, getValues } = useForm({
+        resolver: yupResolver(SchoolYearYUP)
     });
 
     const [dataCareers, setDataCareers] = useState([]);
     const [currentCareerId, setCurrentCareerId] = useState(null);
     const [dataCurriculums, setDataCurriculums] = useState([]);
     const [selectedCurriculum, setSelectedCurriculum] = useState(null);
-    const [curriculumDuration, setCurriculumDuration] = useState(0); 
+    const [curriculumDuration, setCurriculumDuration] = useState(0);
 
     const { user } = useContext(UserContext);
 
@@ -81,8 +81,8 @@ export const SchoolYearModal = ({ setModal, getAll }) => {
             if (res.data.statusCode >= 200 && res.data.statusCode < 300) {
                 const curriculums = [];
                 res.data.object.forEach(element => {
-                    curriculums.push({ 
-                        key: element.id, 
+                    curriculums.push({
+                        key: element.id,
                         value: element.resolution,
                         duration: element.duration
                     });
@@ -127,69 +127,69 @@ export const SchoolYearModal = ({ setModal, getAll }) => {
             <div className="schoolYearFormContainer">
                 <form className="schoolYearForm" onSubmit={handleSubmit(onSubmit, (errors) => console.log(errors))}>
 
-                    <ComboControl 
-                        options={schoolYearsOptions} 
-                        icon={"history_edu"} 
-                        data={"SchoolYearNumber"} 
-                        returnKey={true} 
+                    <ComboControl
+                        options={schoolYearsOptions}
+                        icon={"history_edu"}
+                        data={"SchoolYearNumber"}
+                        returnKey={true}
                         setOption={(value) => {
                             setValue("SchoolYearNumber", value);
                         }}
                     >
-                        Seleccione un año lectivo
+                        Seleccione un año lectivo *
                     </ComboControl>
 
-                    <DateControl 
-                        icon={"calendar_month"} 
-                        data={"StartDate"} 
-                        register={register} 
+                    <DateControl
+                        icon={"calendar_month"}
+                        data={"StartDate"}
+                        register={register}
                         error={errors.StartDate}
-                        setValue={setValue} 
-                        getValues={getValues} 
+                        setValue={setValue}
+                        getValues={getValues}
                         value={watch("StartDate")}
                     >
-                        Seleccione fecha de inicio de inscripción
+                        Seleccione fecha de inicio de inscripción *
                     </DateControl>
 
-                    <DateControl 
-                        icon={"calendar_month"} 
-                        data={"EndDate"} 
-                        register={register} 
+                    <DateControl
+                        icon={"calendar_month"}
+                        data={"EndDate"}
+                        register={register}
                         error={errors.EndDate}
-                        setValue={setValue} 
-                        getValues={getValues} 
+                        setValue={setValue}
+                        getValues={getValues}
                         value={watch("EndDate")}
                     >
-                        Seleccione fecha de fin de inscripción
+                        Seleccione fecha de fin de inscripción *
                     </DateControl>
 
-                    <ComboControl 
-                        options={dataCareers} 
-                        icon={"history_edu"} 
-                        returnKey={true} 
+                    <ComboControl
+                        options={dataCareers}
+                        icon={"history_edu"}
+                        returnKey={true}
                         setOption={(value) => {
                             setCurrentCareerId(value);
                             setSelectedCurriculum(null);
                             setCurriculumDuration(0);
                         }}
                     >
-                        Seleccione una carrera
+                        Seleccione una carrera *
                     </ComboControl>
 
-                    <ComboControl 
-                        options={dataCurriculums} 
-                        key={currentCareerId} 
-                        data={"CurriculumId"} 
+                    <ComboControl
+                        options={dataCurriculums}
+                        key={currentCareerId}
+                        data={"CurriculumId"}
                         setOption={(value) => {
                             setValue("CurriculumId", value);
                             setSelectedCurriculum(value);
                             const selected = dataCurriculums.find(c => c.key === value);
                             setCurriculumDuration(selected ? selected.duration : 0);
-                        }} 
-                        returnKey={true} 
+                        }}
+                        returnKey={true}
                         icon={"two_pager"}
                     >
-                        Seleccione plan de estudio
+                        Seleccione plan de estudio *
                     </ComboControl>
 
                     {selectedCurriculum && curriculumDuration > 0 && (

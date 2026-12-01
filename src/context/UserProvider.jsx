@@ -60,6 +60,7 @@ const isTokenExpiredOrAboutToExpire = (token) => {
 export const UserProvider = ({ children }) => {
   const [session, setSession] = useState(() => readStoredSession());
   const [user, setUser] = useState(() => parseTokenToUser(readStoredSession()?.tokens));
+  const [activeRole, setActiveRole] = useState(() => parseTokenToUser(readStoredSession()?.tokens)?.roles?.[0] ?? null);
   const [authReady, setAuthReady] = useState(false);
   const refreshPromise = useRef(null);
   const sessionVersion = useRef(0);
@@ -68,7 +69,11 @@ export const UserProvider = ({ children }) => {
     sessionVersion.current += 1;
     const nextSession = { tokens, rememberMe: Boolean(rememberMe) };
     setSession(nextSession);
-    setUser(parseTokenToUser(tokens));
+    const nextUser = parseTokenToUser(tokens);
+    setUser(nextUser);
+    setActiveRole(currentRole => currentRole && nextUser?.roles.includes(currentRole)
+      ? currentRole
+      : nextUser?.roles?.[0] ?? null);
 
     const encryptedSession = CryptoJS.AES.encrypt(JSON.stringify(nextSession), SECRET_KEY).toString();
     const cookieOptions = {
@@ -93,6 +98,7 @@ export const UserProvider = ({ children }) => {
     }
     setSession(null);
     setUser(null);
+    setActiveRole(null);
     setAuthReady(true);
     Cookies.remove(SESSION_COOKIE, { path: "/" });
   };
@@ -186,7 +192,7 @@ export const UserProvider = ({ children }) => {
   }, [session]);
 
   return (
-    <UserContext.Provider value={{ user, authReady, login: saveSession, logout, getToken, refreshToken }}>
+    <UserContext.Provider value={{ user, activeRole, setActiveRole, authReady, login: saveSession, logout, getToken, refreshToken }}>
       {children}
     </UserContext.Provider>
   );

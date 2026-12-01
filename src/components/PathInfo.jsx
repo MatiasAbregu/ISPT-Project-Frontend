@@ -14,7 +14,7 @@ export const PathInfo = ({}) => {
         notas: "Notas",
         alumnos: "Estudiantes",
         asistencia: "Asistencia",
-        "mis-materias": "Espacios curriculares",
+        "mis-espacios-curriculares": "Espacios curriculares",
         "inscripciones-examenes": "Inscripciones a exámenes",
         fechas: "Fechas de examen",
         carreras: "Carreras",

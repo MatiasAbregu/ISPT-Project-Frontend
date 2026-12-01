@@ -53,6 +53,8 @@
 .comboControl .optionsContainer .dropdown {
     background-color: transparent;
     color: #6f2c7e;
+    font-family: 'Material Symbols Outlined';
+    font-feature-settings: 'liga';
     transition: transform .2s ease;
     justify-self: flex-end !important;
 }

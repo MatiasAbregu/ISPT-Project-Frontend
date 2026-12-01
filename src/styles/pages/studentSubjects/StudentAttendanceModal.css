@@ -12,20 +12,17 @@
     text-align: center;
 }
 
-.studentAttendanceModal button.close {
+.studentAttendanceModal span.close {
     position: absolute;
-    top: 0;
+    top: 30px;
     right: 30px;
-    padding: 0;
     color: #fff;
-    background: transparent;
-    border: 0;
-    font-size: 28px;
+    font-size: 2rem;
     cursor: pointer;
     transition: color .3s ease, transform .3s ease;
 }
 
-.studentAttendanceModal button.close:hover {
+.studentAttendanceModal span.close:hover {
     color: #cb2b2b;
     transform: scale(1.3) rotateZ(180deg);
 }
@@ -38,11 +35,10 @@
     flex-direction: column;
     align-items: center;
     gap: 18px;
-    padding: 32px 36px;
+    padding: 30px 36px 36px;
     margin-bottom: 30px;
     overflow-y: auto;
     background: #fff;
-    border: 2px solid #6f2c7e;
     border-radius: 20px;
 }
 
@@ -62,30 +58,21 @@
     width: 100%;
 }
 
-.attendanceMonthField {
-    display: flex;
+.studentAttendanceCard .attendanceMonthCombo {
     width: 100%;
-    flex-direction: column;
-    gap: 9px;
-    color: #6f2c7e;
-    font-size: 1rem;
-}
-
-.attendanceMonthField select {
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 48px;
-    padding: 8px 14px;
-    color: #6f2c7e;
-    background: #fff;
+    margin-top: 55px;
     border: 3px solid #6f2c7e;
     border-radius: 5vh;
-    font: inherit;
-    cursor: pointer;
 }
 
-.attendanceMonthField select:focus {
-    outline: 3px solid rgba(111, 44, 126, .15);
+.studentAttendanceCard .attendanceMonthCombo .labelInformative {
+    color: #6f2c7e;
+    font-family: 'Teachers', cursive;
+}
+
+.studentAttendanceCard .attendanceMonthCombo .optionsContainer label,
+.studentAttendanceCard .attendanceMonthCombo .optionsContainer .dropdown {
+    font-family: 'Teachers', cursive;
 }
 
 .attendanceMonthSummary {
@@ -191,8 +178,8 @@
 .studentAttendanceError { color: #c0392b; }
 
 @media (max-width: 600px) {
-    .studentAttendanceModal button.close { right: 8px; }
-    .studentAttendanceCard { width: 100%; padding: 22px 18px; }
+    .studentAttendanceModal span.close { right: 8px; top: 10px; }
+    .studentAttendanceCard { width: 100%; padding: 30px 18px 22px; }
     .attendanceMonthSummary { align-items: flex-start; gap: 12px; padding: 14px; }
     .attendanceCounts span, .attendancePercent span { font-size: 12px; }
     .attendanceDate { font-size: 13px; }

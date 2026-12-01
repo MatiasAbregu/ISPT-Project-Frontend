@@ -39,6 +39,8 @@ export const StudentSubjects = () => {
                     return {
                         fileDivisionId: row.fileDivisionId ?? row.FileDivisionId,
                         divisionId: row.divisionId ?? row.DivisionId,
+                        isClosed: row.isClosed ?? row.IsClosed ?? false,
+                        canViewIEFI: row.canViewIEFI ?? row.CanViewIEFI ?? false,
                         materia: row.subject ?? row.Subject,
                         anio: row.schoolYear ?? row.SchoolYear,
                         division: row.division ?? row.Division,
@@ -105,13 +107,13 @@ export const StudentSubjects = () => {
                             name: "Estado",
                             width: 130
                         }
-                ]} options={[{ value: "degrees", onclick: (row) => { navigate(`/mis-materias/${row.fileDivisionId}/evaluaciones`) } },
+                ]} options={[{ value: "degrees", onclick: (row) => { navigate(`/mis-espacios-curriculares/${row.fileDivisionId}/evaluaciones`) } },
                     { value: "schedule", onclick: showSchedules },
                     { value: "finalExams", onclick: (row) => { setTypeModal(<StudentExamModal setModal={setModal} exam={row.ultimaMesa} />); setModal(true); } },
                     { value: "attendance", onclick: (row) => { setTypeModal(<StudentAttendanceModal setModal={setModal} fileDivisionId={row.fileDivisionId} subject={row.materia} />); setModal(true); } },
-                    { value: "iefi", onclick: (obj) => { navigate(`/mis-materias/${obj.divisionId}/iefi`) } }]}
+                    { value: "iefi", show: (obj) => obj.isClosed && obj.canViewIEFI, onclick: (obj) => { navigate(`/mis-espacios-curriculares/${obj.divisionId}/iefi`) } }]}
                     data={subjects}
-                    hiddenColumns={["fileDivisionId", "divisionId", "ultimaMesa"]}/>
+                    hiddenColumns={["fileDivisionId", "divisionId", "isClosed", "canViewIEFI", "ultimaMesa"]}/>
                 <Footer />
             </div>
         </article>

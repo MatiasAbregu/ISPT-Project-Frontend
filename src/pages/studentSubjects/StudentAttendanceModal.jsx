@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import '../../styles/pages/studentSubjects/StudentAttendanceModal.css';
 import StudentService from '../../services/students/StudentService';
+import { ComboControl } from '../../components/ComboControl';
 
 const getMonthKey = (dateValue) => {
     const [year, month] = String(dateValue).slice(0, 10).split('-');
@@ -67,9 +68,15 @@ export const StudentAttendanceModal = ({ setModal, fileDivisionId, subject }) =>
 
     return (
         <article className="studentAttendanceModal" role="dialog" aria-modal="true" aria-labelledby="studentAttendanceTitle">
-            <button className="material-symbols-outlined close" type="button" aria-label="Cerrar asistencias" onClick={() => setModal(false)}>
+            <span className="material-symbols-outlined close" role="button" tabIndex={0} aria-label="Cerrar asistencias"
+                onClick={() => setModal(false)} onKeyDown={event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        setModal(false);
+                    }
+                }}>
                 cancel
-            </button>
+            </span>
             <h4 id="studentAttendanceTitle">Asistencia</h4>
 
             <div className="studentAttendanceCard">
@@ -83,12 +90,17 @@ export const StudentAttendanceModal = ({ setModal, fileDivisionId, subject }) =>
 
                 {!loading && !error && months.length > 0 && (
                     <>
-                        <label className="attendanceMonthField">
-                            <span>Mes de cursada</span>
-                            <select value={selectedMonth} onChange={event => setSelectedMonth(event.target.value)}>
-                                {months.map(month => <option key={month} value={month}>{formatMonth(month)}</option>)}
-                            </select>
-                        </label>
+                        <ComboControl
+                            className="attendanceMonthCombo"
+                            icon="calendar_month"
+                            options={months.map(month => ({ key: month, value: formatMonth(month) }))}
+                            value={selectedMonth}
+                            setOption={setSelectedMonth}
+                            returnKey
+                            portal
+                        >
+                            Mes de cursada
+                        </ComboControl>
 
                         <section className="attendanceMonthSummary" aria-label="Resumen del mes">
                             <div className="attendancePercent">

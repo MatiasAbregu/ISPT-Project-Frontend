@@ -355,6 +355,11 @@ export const Table = ({ columns, data, options, checkboxs, checkboxReadOnly = fa
                                                                 onClick={() => v.onclick && v.onclick(obj, i)}>
                                                                 {v.icon || "calendar_add_on"}
                                                             </span>)
+                                                        else if (v.value == "extendRegularity")
+                                                            return (<span key={i} className="material-symbols-outlined tableBtnOrange" title="Extender regularidad"
+                                                                onClick={() => v.onclick && v.onclick(obj, i)}>
+                                                                event_repeat
+                                                            </span>)
                                                         else if (v.value == "lock")
                                                             return (<span key={i} className="material-symbols-outlined tableBtnRed" title={v.title || "Cerrar curso"}
                                                                 onClick={() => !obj.isClosed && v.onclick && v.onclick(obj, i)}
