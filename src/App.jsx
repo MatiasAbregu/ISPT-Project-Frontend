@@ -27,6 +27,7 @@ import { EnrollmentSubjects } from './pages/enrollments/EnrollmentSubjects'
 import { ExamRegistrations } from './pages/studentExams/ExamRegistrations'
 import { StudentExamDate } from './pages/studentExams/StudentExamDate'
 import { StudentsInDanger } from './pages/students-in-danger/StudentsInDanger'
+import { StudentRiskDetail } from './pages/students-in-danger/StudentRiskDetail'
 import { Attendance } from './pages/attendance/Attendance'
 import { SchoolYear } from './pages/schoolYear/SchoolYear'
 import { SchoolYearSubjects } from './pages/schoolYear/SchoolYearSubjects'
@@ -89,6 +90,7 @@ function App() {
         <Route path='/:ciclosLectivosSlug/:id/:espaciosCurricularesSlug/:idSubject/:divisionesSlug/:idSection/iefi' element={<IEFIDivision />} />
 
         <Route path='/estudiantes-en-riesgo' element={<StudentsInDanger />} />
+        <Route path='/estudiantes-en-riesgo/:personId' element={<StudentRiskDetail />} />
 
         <Route path='/carreras' element={<Careers />} />
         <Route path='/:carreraSlug/:id/plan-de-estudio' element={<Curriculum />} />

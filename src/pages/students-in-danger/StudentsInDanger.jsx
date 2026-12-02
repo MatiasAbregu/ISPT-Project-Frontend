@@ -3,12 +3,10 @@ import { Sidebar } from '../../components/Sidebar'
 import { InputControl } from '../../components/InputControl'
 import { Table } from '../../components/Table'
 import { Footer } from '../../components/Footer'
-import { ContactModal } from '../modals/ContactModal'
-import { ObservationModal } from '../modals/ObservationModal'
-import { ChangeStatusModal } from './ChangeStatusModal'
 import '../../styles/pages/students-in-danger/StudentsInDanger.css'
 import StudentService from '../../services/students/StudentService'
 import toast from '../../utils/toast'
+import { useNavigate } from 'react-router-dom'
 
 const statusLabels = {
     PorAvisar: 'Por avisar',
@@ -17,15 +15,14 @@ const statusLabels = {
 };
 
 export const StudentsInDanger = () => {
-    const [modal, setModal] = useState(false);
-    const [typeModal, setTypeModal] = useState();
+    const navigate = useNavigate();
     const [students, setStudents] = useState([]);
 
     const loadStudents = useCallback(async () => {
         try {
             const response = await StudentService.getStudentsInDanger();
             const rows = response.data?.object ?? [];
-            setStudents(rows.map(row => ({
+            const normalizedRows = rows.map(row => ({
                 id: (row.fileDivisionId ?? row.FileDivisionId)
                     ? `division-${row.fileDivisionId ?? row.FileDivisionId}`
                     : `curriculum-${row.fileCurriculumId ?? row.FileCurriculumId}`,
@@ -40,7 +37,23 @@ export const StudentsInDanger = () => {
                 riesgo: row.risk ?? row.Risk,
                 causas: row.causes ?? row.Causes,
                 estado: statusLabels[row.status ?? row.Status] ?? row.status ?? row.Status ?? 'Por avisar'
-            })));
+            })).filter(row => row.riesgo !== 'Bajo');
+            const byStudent = new Map();
+            normalizedRows.forEach(row => {
+                const student = byStudent.get(row.personId) ?? { id: row.personId, personId: row.personId, dni: row.dni, estudiante: row.estudiante, riesgos: [], nivel: 'Bajo' };
+                student.riesgos.push(row);
+                if (row.riesgo === 'Alto' || (row.riesgo === 'Medio' && student.nivel !== 'Alto')) student.nivel = row.riesgo;
+                byStudent.set(row.personId, student);
+            });
+            setStudents([...byStudent.values()].map(student => {
+                const alertas = student.riesgos.reduce((total, row) => total
+                    + String(row.causas ?? '').split(';').map(cause => cause.trim()).filter(Boolean).length, 0);
+                return {
+                    ...student,
+                    alertas,
+                    resumen: `${student.nivel} · ${alertas} ${alertas === 1 ? 'alerta' : 'alertas'}`
+                };
+            }));
         } catch (error) {
             setStudents([]);
             toast.error(error.response?.data?.message || 'No se pudo cargar el listado de estudiantes en riesgo.');
@@ -52,50 +65,26 @@ export const StudentsInDanger = () => {
         loadStudents();
     }, [loadStudents]);
 
-    const showContact = student => {
-        setTypeModal(<ContactModal setModal={setModal} personId={student.personId} />);
-        setModal(true);
-    };
-
-    const showObservation = student => {
-        setTypeModal(<ObservationModal setModal={setModal} requestId={student.personId} sendTo="person" />);
-        setModal(true);
-    };
-
-    const showChangeStatus = student => {
-        setTypeModal(<ChangeStatusModal
-            setModal={setModal}
-            fileDivisionId={student.fileDivisionId}
-                fileCurriculumId={student.fileCurriculumId}
-            status={student.estado}
-            causes={student.causas}
-            onSaved={loadStudents}
-        />);
-        setModal(true);
+    const showDetails = student => {
+        sessionStorage.setItem(`student-risk-${student.personId}`, JSON.stringify(student));
+        navigate(`/estudiantes-en-riesgo/${student.personId}`, { state: { student } });
     };
 
     return (
         <article className='studentsInDangerPage'>
             <Sidebar />
-            {modal ? <div className="modalBackground">{typeModal}</div> : null}
             <div className="studentsInDangerPageContainer">
                 <div className='controls'>
                     <InputControl icon={"search"} type={"search"}></InputControl>
                 </div>
                 <Table columns={[
-                    { name: "DNI", width: 110 },
-                    { name: "Estudiante", width: 190 },
-                    { name: "Carrera", width: 160 },
-                    { name: "Espacio curricular", width: 190 },
-                    { name: "Docente a cargo", width: 190 },
-                    { name: "Riesgo", width: 100 }]}
-                    options={[
-                        { value: "contact", onclick: showContact },
-                        { value: "observation", onclick: showObservation },
-                        { value: "change_status_student_in_danger", onclick: showChangeStatus }
-                    ]}
+                    { name: "DNI", width: 130 },
+                    { name: "Estudiante", width: 260 },
+                    { name: "Alertas", width: 140 },
+                    { name: "Nivel general", width: 150 }]}
+                    options={[{ value: "eye", onclick: showDetails }]}
                     data={students}
-                    hiddenColumns={['id', 'fileDivisionId', 'fileCurriculumId', 'personId', 'causas', 'estado']}
+                    hiddenColumns={['id', 'personId', 'riesgos', 'nivel']}
                     showId={false}
                 />
                 <Footer />

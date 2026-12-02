@@ -110,6 +110,22 @@
     letter-spacing: 0;
 }
 
+.newsExpiry {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #f5edf7;
+    color: #6f2c7e;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+.newsExpiry .material-symbols-outlined { font-size: 16px; }
+
 .newsDeleteButton {
     display: inline-flex;
     align-items: center;
