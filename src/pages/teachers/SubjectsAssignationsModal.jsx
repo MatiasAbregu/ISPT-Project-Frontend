@@ -47,6 +47,7 @@ export const SubjectsAssignationsModal = ({ setModal, teacherId }) => {
                                             <li><span className='underline'>Carrera</span>: {v.career}</li>
                                             <li><span className='underline'>Plan de estudio</span>: {v.curriculum || 'No especificado'}</li>
                                             <li><span className='underline'>Espacio curricular</span>: {v.subject}</li>
+                                            <li><span className='underline'>Horas cátedra</span>: {v.contactHour}</li>
                                             <li><span className='underline'>Año lectivo</span>: {v.schoolYear}</li>
                                         </ul>
                                     </div>);

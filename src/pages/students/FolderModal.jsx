@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useCallback, useContext, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router';
 import { InputControl } from '../../components/InputControl';
 import { ComboControl } from '../../components/ComboControl';
@@ -21,6 +21,7 @@ export const FolderModal = ({ setModal, studentId }) => {
     const [careers, setCareers] = useState([]);
     const [careerDBId, setCareerDBId] = useState(0);
     const [curriculums, setCurriculums] = useState([]);
+    const [generatingCode, setGeneratingCode] = useState(false);
     const { user } = useContext(UserContext);
 
     const [docsModal, setDocsModal] = useState(false);
@@ -54,6 +55,39 @@ export const FolderModal = ({ setModal, studentId }) => {
     useEffect(() => {
         if (careerDBId != 0) getCurriculums(careerDBId);
     }, [careerDBId]);
+
+    const selectedCurriculumId = watch("curriculumId");
+    useEffect(() => {
+        if (creatingFile !== 1 || !careerDBId || !selectedCurriculumId) return undefined;
+
+        let isCurrentRequest = true;
+        const generateCode = async () => {
+            setGeneratingCode(true);
+            try {
+                const response = await FileService.getNextFileCode(selectedCurriculumId);
+                if (isCurrentRequest && response.data.statusCode >= 200 && response.data.statusCode < 300) {
+                    setValue("code", response.data.object ?? "", { shouldValidate: true, shouldDirty: false });
+                }
+            } catch (error) {
+                if (!isCurrentRequest) return;
+                setValue("code", "", { shouldValidate: true, shouldDirty: false });
+                if (error.response?.data?.message) toast.error(error.response.data.message);
+                else toast.error("No se pudo generar el código del legajo.");
+            } finally {
+                if (isCurrentRequest) setGeneratingCode(false);
+            }
+        };
+
+        generateCode();
+        return () => { isCurrentRequest = false; };
+    }, [creatingFile, careerDBId, selectedCurriculumId, setValue]);
+
+    const handleCareerChange = useCallback((careerId) => {
+        setCareerDBId(careerId);
+        setCurriculums([]);
+        setValue("curriculumId", null, { shouldValidate: true, shouldDirty: true });
+        setValue("code", "", { shouldValidate: true, shouldDirty: true });
+    }, [setValue]);
 
     // CRUD METHODS
     const getCarreers = async () => {
@@ -245,17 +279,17 @@ export const FolderModal = ({ setModal, studentId }) => {
                                         </button>
                                     </div>
                                     <div className='formContainer'>
-                                        <InputControl type={"text"} register={register} data={"code"} icon={"id_card"} error={errors.code}
-                                            key={1}>
-                                            Ingrese el código del legajo *
-                                        </InputControl>
-                                        <ComboControl returnKey={true} icon={"signature"} options={careers} value={careerDBId} setOption={setCareerDBId}
+                                        <ComboControl returnKey={true} icon={"signature"} options={careers} value={careerDBId} setOption={handleCareerChange}
                                             key={2}>
                                             Seleccione una carrera *
                                         </ComboControl>
                                         <ComboControl returnKey={true} clearErrors={clearErrors} icon={"contract_edit"} options={curriculums} setValue={setValue} data={"curriculumId"} getValues={getValues} error={errors.curriculumId} value={watch("curriculumId")} key={3}>
                                             Seleccione el plan de estudio *
                                         </ComboControl>
+                                        <InputControl type={"text"} register={register} data={"code"} icon={"id_card"} error={errors.code}
+                                            readonly={creatingFile === 1 && (!careerDBId || !selectedCurriculumId || generatingCode)} key={1}>
+                                            {generatingCode ? "Generando código del legajo... *" : "Ingrese el código del legajo *"}
+                                        </InputControl>
                                         <ComboControl returnKey={true} clearErrors={clearErrors} icon={"person_alert"}
                                             options={[{ key: 1, value: "Activo" }, { key: 2, value: "Inactivo" }, { key: 3, value: "Egresado" }]} setValue={setValue} data={"status"} getValues={getValues} error={errors.status} value={watch("status")} key={4}>
                                             Seleccione el estado del legajo *

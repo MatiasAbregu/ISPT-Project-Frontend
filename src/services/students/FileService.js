@@ -11,6 +11,10 @@ class FileService {
         return api.get(`/files/file/${id}`)
     }
 
+    getNextFileCode(curriculumId) {
+        return api.get(`/files/next-code/${curriculumId}`)
+    }
+
     // POST
     createFile(data) {
         return api.post("/files", data);
