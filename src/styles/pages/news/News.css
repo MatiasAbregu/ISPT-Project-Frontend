@@ -142,28 +142,7 @@
 .newsDeleteButton:hover { background: #f5e8f6; color: #b42338; }
 .newsDeleteButton .material-symbols-outlined { font-size: 21px; }
 
-.newsDeleteConfirm {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 10px 0;
-    color: #653c6e;
-    font-size: 14px;
-}
-
-.newsDeleteConfirm > span { margin-right: auto; }
-.newsDeleteCancel,
-.newsDeleteAccept {
-    padding: 7px 12px;
-    border-radius: 16px;
-    cursor: pointer;
-}
-
-.newsDeleteCancel { border: 1px solid #d8cbdc; background: white; color: #604866; }
-.newsDeleteAccept { border: 1px solid #b42338; background: #b42338; color: white; }
-.newsDeleteAccept:disabled,
-.newsDeleteCancel:disabled { opacity: .65; cursor: wait; }
+.newsDeleteButton:disabled { opacity: .65; cursor: wait; }
 
 .newsCard h2 {
     margin: 8px 0 7px;

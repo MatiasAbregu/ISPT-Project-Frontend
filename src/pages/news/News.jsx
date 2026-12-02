@@ -9,6 +9,7 @@ import { Sidebar } from '../../components/Sidebar'
 import { UserContext } from '../../context/UserProvider'
 import NewsYUP from '../../schemas/news/NewsYUP'
 import NewsService from '../../services/news/NewsService'
+import { confirmDeleteToast } from '../../utils/confirmDeleteToast'
 import '../../styles/pages/news/News.css'
 
 const parseUtcDate = value => {
@@ -39,7 +40,6 @@ export const News = () => {
     const [loading, setLoading] = useState(true)
     const [showForm, setShowForm] = useState(false)
     const [saving, setSaving] = useState(false)
-    const [confirmDeleteId, setConfirmDeleteId] = useState(null)
     const [deletingId, setDeletingId] = useState(null)
     const [clockNow, setClockNow] = useState(Date.now())
     const { register, handleSubmit, formState: { errors }, reset } = useForm({
@@ -129,7 +129,6 @@ export const News = () => {
             const response = await NewsService.delete(id)
             if (response.data.statusCode >= 200 && response.data.statusCode < 300) {
                 toast.success(response.data.message || 'Novedad eliminada.')
-                setConfirmDeleteId(null)
                 await getNews()
             }
         } catch (error) {
@@ -189,17 +188,13 @@ export const News = () => {
                                         <time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleDateString('es-AR', { day: '2-digit', month: 'long', year: 'numeric' })}</time>
                                         <span className="newsAuthor">Publicado por {item.authorName || 'Autor no disponible'}</span>
                                         {canCreate && (item.expiresAt ?? item.ExpiresAt) && <span className="newsExpiry"><span className="material-symbols-outlined">schedule</span>Expira en {formatRemainingTime(item.expiresAt ?? item.ExpiresAt, clockNow)}</span>}
-                                        {canCreate && <button type="button" className="newsDeleteButton" aria-label={`Eliminar ${item.title}`} title="Eliminar novedad" onClick={() => setConfirmDeleteId(item.id)}>
+                                        {canCreate && <button type="button" className="newsDeleteButton" aria-label={`Eliminar ${item.title}`} title="Eliminar novedad" disabled={deletingId === item.id} onClick={() => confirmDeleteToast(
+                                            () => deleteNews(item.id),
+                                            '¿Querés eliminar esta novedad? Esta acción no se puede deshacer.'
+                                        )}>
                                             <span className="material-symbols-outlined">delete</span>
                                         </button>}
                                     </div>
-                                    {confirmDeleteId === item.id && <div className="newsDeleteConfirm" role="alert">
-                                        <span>¿Eliminar esta novedad?</span>
-                                        <button type="button" className="newsDeleteCancel" onClick={() => setConfirmDeleteId(null)} disabled={deletingId === item.id}>Cancelar</button>
-                                        <button type="button" className="newsDeleteAccept" onClick={() => deleteNews(item.id)} disabled={deletingId === item.id}>
-                                            {deletingId === item.id ? 'Eliminando…' : 'Eliminar'}
-                                        </button>
-                                    </div>}
                                     <h2>{item.title}</h2>
                                     <p>{item.content}</p>
                                 </div>

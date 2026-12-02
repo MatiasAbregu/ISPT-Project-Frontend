@@ -22,3 +22,23 @@
     min-width: 250px;
     width: 30%;
 }
+
+.attendanceCourseStatus {
+    display: inline-block;
+    min-width: 82px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.attendanceCourseStatus.closed {
+    background: #fde8e8;
+    color: #9f2020;
+}
+
+.attendanceCourseStatus.open {
+    background: #e5f5e9;
+    color: #216b36;
+}

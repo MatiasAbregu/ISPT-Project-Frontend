@@ -23,6 +23,11 @@
     width: 30%;
 }
 
+.courseAttendancePage .controls .add-button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
 .presente{
     background-color: #10b723;
 }

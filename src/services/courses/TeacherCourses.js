@@ -7,6 +7,10 @@ class TeacherCoursesService {
         return api.get(`/teacher-courses/${teacherId}`);
     }
 
+    getAttendanceCourses() {
+        return api.get('/teacher-courses/attendance/courses');
+    }
+
     getStudents(divisionId) {
         return api.get(`/teacher-courses/${divisionId}/students`);
     }
@@ -29,6 +33,10 @@ class TeacherCoursesService {
 
     getAttendanceDays(divisionId) {
         return api.get(`/teacher-courses/attendance/${divisionId}`);
+    }
+
+    getAttendanceCourseStatus(divisionId) {
+        return api.get(`/teacher-courses/attendance/${divisionId}/status`);
     }
 
     createAttendanceDay(divisionId, date) {

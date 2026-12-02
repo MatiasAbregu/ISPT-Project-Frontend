@@ -4,6 +4,7 @@ import '../styles/components/Table.css';
 import { FilterContext } from "../context/FilterProvider";
 import { InputControl } from "./InputControl";
 import { ComboControl } from "./ComboControl";
+import { confirmDeleteToast } from "../utils/confirmDeleteToast";
 
 const normalizeSearchText = (value) => String(value ?? "")
     .normalize("NFD")
@@ -279,7 +280,16 @@ export const Table = ({ columns, data, options, checkboxs, checkboxReadOnly = fa
                                                             );
                                                         else if (v.value == "delete" || v.value == "remove")
                                                             return (<span key={i} className="material-symbols-outlined tableBtnRed"
-                                                                onClick={() => v.onclick && v.onclick(obj)}>
+                                                                role="button" tabIndex={0} title="Eliminar" aria-label="Eliminar elemento"
+                                                                onClick={() => v.onclick && confirmDeleteToast(() => v.onclick(obj),
+                                                                    typeof v.confirmMessage === "function" ? v.confirmMessage(obj) : v.confirmMessage)}
+                                                                onKeyDown={(event) => {
+                                                                    if (event.key === "Enter" || event.key === " ") {
+                                                                        event.preventDefault();
+                                                                        v.onclick && confirmDeleteToast(() => v.onclick(obj),
+                                                                            typeof v.confirmMessage === "function" ? v.confirmMessage(obj) : v.confirmMessage);
+                                                                    }
+                                                                }}>
                                                                 delete
                                                             </span>);
                                                         else if (v.value == "cancel")

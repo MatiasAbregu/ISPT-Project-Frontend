@@ -5,6 +5,8 @@ import { Footer } from '../../components/Footer';
 import { Sidebar } from '../../components/Sidebar';
 import '../../styles/pages/attendance/Attendance.css';
 import { useNavigate } from 'react-router-dom';
+import TeacherCourses from '../../services/courses/TeacherCourses';
+import toast from '../../utils/toast';
 import { ScheduleModal } from '../modals/ScheduleModal';
 
 export const Attendance = () => {
@@ -12,26 +14,38 @@ export const Attendance = () => {
         document.title = "ISPT - Gestión de Asistencias";
     }, []);
 
-    const [modal, setModal] = useState(false);
-    const [typeModal, setTypeModal] = useState();
-
     const navigate = useNavigate();
+    const [courses, setCourses] = useState([]);
+    const [modalOpen, setModalOpen] = useState(false);
+    const [scheduleModal, setScheduleModal] = useState(null);
 
-    const schedules = [
-        {
-            division: "Turno Mañana A",
-            horarios: [
-                { dia: "Lunes", desde: "08:00", hasta: "10:00" },
-                { dia: "Miércoles", desde: "08:00", hasta: "10:00" },
-            ]
+    useEffect(() => {
+        const loadCourses = async () => {
+            try {
+                const response = await TeacherCourses.getAttendanceCourses();
+                setCourses(response.data.object ?? []);
+            } catch (error) {
+                toast.error(error.response?.data?.message ?? 'No se pudieron cargar los cursos.');
+            }
+        };
+        loadCourses();
+    }, []);
+
+    const showSchedule = async (course) => {
+        try {
+            const response = await TeacherCourses.getSchedules(course.divisionId);
+            setScheduleModal(<ScheduleModal setModal={setModalOpen} schedules={response.data.object ?? []} />);
+            setModalOpen(true);
+        } catch (error) {
+            toast.error(error.response?.data?.message ?? 'No se pudieron cargar los horarios del curso.');
         }
-    ]
+    };
 
     return (
 
         <article className="attendancePage">
             <Sidebar />
-            {modal ? <div className="modalBackground">{typeModal}</div> : <></>}
+            {modalOpen && <div className="modalBackground">{scheduleModal}</div>}
             <div className="attendancePageContainer">
                 <div className="controls">
                     <InputControl icon={"search"} type={"search"}></InputControl>
@@ -53,30 +67,29 @@ export const Attendance = () => {
                         {
                             name: "División",
                             width: 120
+                        },
+                        {
+                            name: "Estado del curso",
+                            width: 120
                         }
-                    ]} options={[{ value: "attendance", onclick: () => { navigate(`/asistencias-cursos/1/asistencia`) } },
-                    { value: "schedule", onclick: () => { setTypeModal(<ScheduleModal setModal={setModal} schedules={schedules} />); setModal(true); } }
                     ]}
-                    data={[
-                        {
-                            espacioCurricular: "Espacio curricular 1",
-                            docente: "Juan Pérez",
-                            anio: 2025,
-                            comision: "Mañana - A"
-                        },
-                        {
-                            espacioCurricular: "Espacio curricular 2",
-                            docente: "María García",
-                            anio: 2025,
-                            comision: "Mañana - B"
-                        },
-                        {
-                            espacioCurricular: "Espacio curricular 3",
-                            docente: "Carlos López",
-                            anio: 2025,
-                            comision: "Tarde - A"
-                        }
-                    ]} />
+                    options={[
+                        { value: "schedule", onclick: showSchedule },
+                        { value: "attendance", onclick: (course) => { navigate(`/asistencias-cursos/${course.divisionId}/asistencia`) } }
+                    ]}
+                    data={courses.map(course => ({
+                        divisionId: course.divisionId,
+                        espacioCurricular: course.subject,
+                        docente: course.teacher ?? 'Sin docente asignado',
+                        anio: course.schoolYear,
+                        comision: course.division,
+                        estado: course.isClosed ? 'Cerrado' : 'Abierto'
+                    }))}
+                    hiddenColumns={["divisionId"]}
+                    renderCell={(_course, key, value) => key === 'estado'
+                        ? <span className={`attendanceCourseStatus ${value === 'Cerrado' ? 'closed' : 'open'}`}>{value}</span>
+                        : undefined}
+                    showId={false} />
                 <Footer />
             </div>
         </article>
