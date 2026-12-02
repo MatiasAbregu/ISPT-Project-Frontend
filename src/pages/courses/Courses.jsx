@@ -118,7 +118,7 @@ export const Courses = () => {
                         { value: "lock", onclick: (obj) => closeDivision(obj), title: "Cerrar curso" }
                     ]}
                     data={data}
-                    hiddenColumns={["divisionId", "isClosed", "curriculum"]}
+                    hiddenColumns={["divisionId", "isClosed", "curriculum", "contactHour"]}
                     showId={false} />
                 <Footer />
             </div>
