@@ -112,22 +112,13 @@ export const Sidebar = () => {
                 <span className="sidebarToggleLabel">{isCollapsed ? "Expandir" : "Minimizar"}</span>
             </button>
             <ul>
-                {
-                    user ?
-                        !hasRole("Preceptor_Auxiliar") ?
-                            <NavLink to={"/inicio"} className={url.pathname.startsWith("/inicio") ? "activated" : ""}>
-                                <span className="material-symbols-outlined">home</span><li>Inicio</li>
-                            </NavLink>
-                            : undefined
-                        : undefined
-                }
+                {user && <NavLink to="/novedades" className={url.pathname.startsWith("/novedades") ? "activated" : ""}>
+                    <span className="material-symbols-outlined">campaign</span><li>Novedades</li>
+                </NavLink>}
                 {
                     user ?
                         hasRole("Estudiante") ?
                             <>
-                                <NavLink to={"/novedades"} className={url.pathname.startsWith("/novedades") ? "activated" : ""}>
-                                    <span className="material-symbols-outlined">campaign</span><li>Novedades</li>
-                                </NavLink>
                                 <NavLink to={"/inscripciones-carreras"} className={url.pathname.startsWith("/inscripciones-carreras") ? "activated" : ""}>
                                     <span className="material-symbols-outlined">assignment_turned_in</span><li>Inscripciones a <br /> carreras</li>
                                 </NavLink>
@@ -144,9 +135,6 @@ export const Sidebar = () => {
                     user ?
                         hasRole("Directivo") || hasRole("Preceptor") ?
                             <>
-                                <NavLink to={"/novedades"} className={url.pathname.startsWith("/novedades") ? "activated" : ""}>
-                                    <span className="material-symbols-outlined">campaign</span><li>Novedades</li>
-                                </NavLink>
                                 <NavLink to={"/estudiantes"} className={url.pathname.startsWith("/estudiantes") ? "activated" : ""}>
                                     <span className="material-symbols-outlined">school</span><li>Estudiantes</li>
                                 </NavLink>

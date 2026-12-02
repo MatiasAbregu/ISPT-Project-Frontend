@@ -51,7 +51,7 @@ export const News = () => {
     })
     const search = watchSearch('search') ?? ''
 
-    const canView = user?.roles.some(role => ['Estudiante', 'Directivo', 'Preceptor'].includes(role))
+    const canView = user?.roles.some(role => ['Estudiante', 'Directivo', 'Preceptor', 'Docente', 'Preceptor_Auxiliar'].includes(role))
     const canCreate = user?.roles.some(role => ['Directivo', 'Preceptor'].includes(role))
 
     const getNews = useCallback(async () => {

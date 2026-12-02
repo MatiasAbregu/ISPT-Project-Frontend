@@ -20,9 +20,9 @@ export const NotFound = () => {
                     <p className="notFoundCode">404</p>
                     <h1>No encontramos esta página</h1>
                     <p className="notFoundDescription">La dirección puede ser incorrecta o el contenido ya no está disponible.</p>
-                    <button type="button" className="add-button" onClick={() => navigate('/inicio')}>
-                        <span className="material-symbols-outlined" aria-hidden="true">home</span>
-                        Volver al inicio
+                    <button type="button" className="add-button" onClick={() => navigate('/novedades')}>
+                        <span className="material-symbols-outlined" aria-hidden="true">campaign</span>
+                        Volver a novedades
                     </button>
                 </section>
                 <Footer />

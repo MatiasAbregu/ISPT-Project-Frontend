@@ -26,7 +26,7 @@ export const Login = () => {
             const res = (await AuthService.login(e)).data;
             if (res.statusCode >= 200 && res.statusCode < 300) {
                 login(res.object, e.rememberMe);
-                navigate("/inicio");
+                navigate("/novedades");
                 return;
             }
 
@@ -43,8 +43,7 @@ export const Login = () => {
 
     if (!authReady) return null;
     if (user) {
-        const homePath = user.roles.includes("Preceptor_Auxiliar") ? "/asistencias-cursos" : "/inicio";
-        return <Navigate to={homePath} replace />;
+        return <Navigate to="/novedades" replace />;
     }
 
     return (
