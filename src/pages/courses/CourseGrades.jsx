@@ -10,15 +10,26 @@ import toast from '../../utils/toast';
 import EvaluationsCourse from '../../services/courses/EvaluationsCourse';
 
 export const CourseGrades = () => {
-    const { evaluationId } = useParams();
+    const { id: divisionId, evaluationId } = useParams();
     const [data, setData] = useState([]);
+    const [evaluation, setEvaluation] = useState(null);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
 
     useEffect(() => {
         document.title = "ISPT - Notas de instancia evaluativa";
         if (evaluationId) getGrades();
-    }, [evaluationId]);
+        if (divisionId && evaluationId) getEvaluation();
+    }, [divisionId, evaluationId]);
+
+    const getEvaluation = async () => {
+        try {
+            const response = await EvaluationsCourse.getAllEvaluations(divisionId);
+            setEvaluation((response.data?.object ?? []).find(item => Number(item.id) === Number(evaluationId)) ?? null);
+        } catch (error) {
+            toast.error(error.response?.data?.message || "No se pudieron cargar los datos de la instancia.");
+        }
+    };
 
     const getGrades = async () => {
         setLoading(true);
@@ -29,6 +40,7 @@ export const CourseGrades = () => {
                     fileDivisionId: item.fileDivisionId,
                     legajo: item.fileCode,
                     alumno: item.studentName,
+                    ...(item.isRecovery ? { notaOriginal: item.originalGrade ?? "—" } : {}),
                     nota: item.grade ?? ""
                 })));
             }
@@ -78,13 +90,19 @@ export const CourseGrades = () => {
                         <span className="material-symbols-outlined">save</span>{saving ? "Guardando..." : "Guardar cambios"}
                     </button>
                 </div>
+                {evaluation?.type === "Recuperatorio" && <p className="courseGradesRecoveryHint">Si dejás la nota vacía, se considera que no se presentó y se conserva la nota original.</p>}
                 {loading ? <p className="courseGradesStatus">Cargando alumnos...</p> : (
                     <Table
-                        columns={[{ name: "Legajo", width: 120 }, { name: "Alumno", width: 260 }, { name: "Nota", width: 100 }]}
+                        columns={[
+                            { name: "Legajo", width: 120 },
+                            { name: "Estudiante", width: 260 },
+                            ...(evaluation?.type === "Recuperatorio" ? [{ name: "Nota original", width: 120 }] : []),
+                            { name: "Nota", width: 100 }
+                        ]}
                         data={data}
                         showId={false}
                         hiddenColumns={["fileDivisionId"]}
-                        renderCell={(student, key) => key === "nota" ? (
+                        renderCell={(student, key) => key === "notaOriginal" ? student.notaOriginal : key === "nota" ? (
                             <InputControl
                                 className="gradeInputControl"
                                 type="number"

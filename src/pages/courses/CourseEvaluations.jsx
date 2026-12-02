@@ -8,6 +8,7 @@ import { EvaluationsModal } from './EvaluationsModal';
 import { PathInfo } from '../../components/PathInfo';
 import toast from '../../utils/toast';
 import EvaluationsCourse from '../../services/courses/EvaluationsCourse';
+import { RecoveryStudentsModal } from './RecoveryStudentsModal';
 import '../../styles/pages/courses/CourseEvaluations.css';
 
 export const CourseEvaluations = () => {
@@ -17,6 +18,8 @@ export const CourseEvaluations = () => {
     const [typeModal, setTypeModal] = useState();
     const [data, setData] = useState([]);
     const navigate = useNavigate();
+    const recoverableEvaluations = data.filter(item => item.type !== "Recuperatorio"
+        && !data.some(candidate => candidate.recoveredEvaluationId === item.id));
 
     const typeLabels = {
         Practico: "Práctico",
@@ -39,8 +42,13 @@ export const CourseEvaluations = () => {
                     id: item.id,
                     date: item.date,
                     type: typeLabels[item.type] || item.type,
-                    number: item.number
+                    number: item.number,
+                    recoveredEvaluationId: item.recoveredEvaluationId
                 }));
+                formatted.forEach(item => {
+                    const original = formatted.find(candidate => candidate.id === item.recoveredEvaluationId);
+                    item.recupera = original ? `${original.type} ${original.number}` : '—';
+                });
                 setData(formatted);
             }
         } catch (error) {
@@ -86,6 +94,7 @@ export const CourseEvaluations = () => {
                                     setModal={setModal}
                                     divisionId={id}
                                     getAllEvaluations={getAllEvaluations}
+                                    evaluations={recoverableEvaluations}
                                 />
                             );
                             setModal(true);
@@ -106,6 +115,10 @@ export const CourseEvaluations = () => {
                         {
                             name: "Número de instancia evaluativa",
                             width: 40
+                        },
+                        {
+                            name: "Recupera",
+                            width: 140
                         }
                     ]}
                     options={[
@@ -114,12 +127,23 @@ export const CourseEvaluations = () => {
                             onclick: (obj) => { navigate(`/cursos/${id}/evaluaciones/${obj.id}/notas`); }
                         },
                         {
+                            value: "attendance",
+                            title: "Seleccionar estudiantes del recuperatorio",
+                            icon: "groups",
+                            show: (obj) => obj.type === "Recuperatorio",
+                            onclick: (obj) => {
+                                setTypeModal(<RecoveryStudentsModal evaluation={obj} setModal={setModal} />);
+                                setModal(true);
+                            }
+                        },
+                        {
                             value: "delete",
                             onclick: async (obj) => { await handleDeleteEvaluation(obj.id); }
                         }
                     ]}
                     data={data}
                     showId={false}
+                    hiddenColumns={["recoveredEvaluationId"]}
                 />
                 <Footer />
             </div>

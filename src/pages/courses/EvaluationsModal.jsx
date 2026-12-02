@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import React, { useContext, useEffect } from 'react'
 import '../../styles/pages/courses/EvaluationsModal.css'
 import { InputControl } from '../../components/InputControl'
 import { DateControl } from '../../components/DateControl'
@@ -10,7 +10,7 @@ import { UserContext } from '../../context/UserProvider'
 import EvaluationsCourse from '../../services/courses/EvaluationsCourse'
 import EvaluationYUP from '../../schemas/courses/EvaluationYUP'
 
-export const EvaluationsModal = ({ setModal, divisionId, getAllEvaluations }) => {
+export const EvaluationsModal = ({ setModal, divisionId, getAllEvaluations, evaluations = [] }) => {
 
     const { user } = useContext(UserContext);
 
@@ -27,9 +27,23 @@ export const EvaluationsModal = ({ setModal, divisionId, getAllEvaluations }) =>
         defaultValues: {
             date: null,
             type: null,
-            number: ""
+            number: "",
+            recoveredEvaluationId: null
         }
     });
+
+    const selectedType = Number(watch("type"));
+    const selectedOriginalId = watch("recoveredEvaluationId");
+    const selectedOriginal = evaluations.find(item => Number(item.id) === Number(selectedOriginalId));
+    const isRecovery = selectedType === 3;
+
+    useEffect(() => {
+        if (isRecovery && selectedOriginal) {
+            setValue("number", selectedOriginal.number, { shouldValidate: true });
+        } else if (!isRecovery) {
+            setValue("recoveredEvaluationId", null);
+        }
+    }, [isRecovery, selectedOriginal?.id, selectedOriginal?.number, setValue]);
 
     const onSubmit = async (formData) => {
         try {
@@ -38,7 +52,8 @@ export const EvaluationsModal = ({ setModal, divisionId, getAllEvaluations }) =>
                 divisionId: Number(divisionId),
                 date: formData.date,
                 type: Number(formData.type),
-                number: Number(formData.number)
+                number: Number(formData.number),
+                recoveredEvaluationId: isRecovery ? Number(formData.recoveredEvaluationId) : null
             };
 
             const response = await EvaluationsCourse.createEvaluation(payload);
@@ -94,14 +109,33 @@ export const EvaluationsModal = ({ setModal, divisionId, getAllEvaluations }) =>
                         Ingrese el tipo *
                     </ComboControl>
 
+                    {isRecovery && <ComboControl
+                        icon={"assignment_return"}
+                        data={"recoveredEvaluationId"}
+                        setValue={setValue}
+                        getValues={getValues}
+                        value={watch("recoveredEvaluationId")}
+                        clearErrors={clearErrors}
+                        error={errors.recoveredEvaluationId}
+                        returnKey={true}
+                        options={evaluations.filter(item => item.type !== "Recuperatorio").map(item => ({
+                            key: item.id,
+                            value: `${item.type} ${item.number}`
+                        }))}
+                    >
+                        Seleccione la instancia a recuperar *
+                    </ComboControl>}
+
                     <InputControl
                         type={"number"}
                         icon={"counter_1"}
                         data={"number"}
                         register={register}
+                        value={isRecovery ? selectedOriginal?.number ?? "" : undefined}
+                        readonly={isRecovery}
                         error={errors.number}
                     >
-                        Ingrese el número *
+                        {isRecovery ? "Número de la instancia recuperada" : "Ingrese el número *"}
                     </InputControl>
 
                     <button type="submit" className="add-button">

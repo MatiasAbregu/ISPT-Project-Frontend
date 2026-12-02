@@ -1,0 +1,107 @@
+.recoveryStudentsModal {
+    position: relative;
+    display: flex;
+    width: min(820px, 96vw);
+    flex-direction: column;
+    align-items: center;
+}
+
+.recoveryStudentsModal h4 {
+    color: #fff;
+    text-align: center;
+}
+
+.recoveryStudentsModal > .close {
+    position: absolute;
+    top: 0;
+    right: 12px;
+    color: #fff;
+    cursor: pointer;
+}
+
+.recoveryStudentsContainer {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 24px;
+    border-radius: 20px;
+    background: #fff;
+    color: #6f2c7e;
+}
+
+.recoveryStudentsContainer > p {
+    margin: 0 0 16px;
+    text-align: center;
+}
+
+.recoveryStudentsList {
+    display: flex;
+    max-height: min(50vh, 420px);
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.recoveryStudentRow {
+    display: flex;
+    min-height: 54px;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e6d9ea;
+    cursor: pointer;
+}
+
+.recoveryStudentRow input {
+    width: 18px;
+    height: 18px;
+    accent-color: #6f2c7e;
+}
+
+.recoveryStudentName {
+    flex: 1;
+}
+
+.recoveryOriginalGrade {
+    font-weight: 700;
+}
+
+.recoveryStudentsEmpty {
+    padding: 24px 0;
+}
+
+.recoveryStudentsActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.recoveryStudentsActions .add-button {
+    border: 2px solid #6f2c7e;
+}
+
+.recoveryStudentsActions .add-button:hover {
+    border-color: #2dca2d;
+}
+
+@media (max-width: 600px) {
+    .recoveryStudentsContainer {
+        padding: 18px 12px;
+    }
+
+    .recoveryStudentRow {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+    }
+
+    .recoveryStudentName {
+        flex-basis: calc(100% - 40px);
+    }
+
+    .recoveryOriginalGrade {
+        padding-left: 30px;
+    }
+
+    .recoveryStudentsActions {
+        flex-direction: column;
+    }
+}

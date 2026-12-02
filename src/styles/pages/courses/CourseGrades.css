@@ -23,6 +23,17 @@
     width: 30%;
 }
 
+.courseGradesRecoveryHint {
+    box-sizing: border-box;
+    width: 98%;
+    margin: 12px 1%;
+    padding: 12px 16px;
+    border: 1px solid #dfc8e7;
+    border-radius: 12px;
+    background: #f7f1f9;
+    color: #6f2c7e;
+}
+
 .courseGradesPage .add-button {
     background-color: white;
     display: flex;

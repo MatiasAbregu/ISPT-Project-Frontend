@@ -382,7 +382,7 @@ export const Table = ({ columns, data, options, checkboxs, checkboxReadOnly = fa
                                                                 how_to_reg
                                                             </span>)
                                                         else if (v.value == "attendance")
-                                                            return (<span key={i} className="material-symbols-outlined tableBtnLightBlue"
+                                                            return (<span key={i} title={v.title} className="material-symbols-outlined tableBtnLightBlue"
                                                                 onClick={() => v.onclick && v.onclick(obj, i)}>
                                                                 {v.icon || "list_alt_check"}
                                                             </span>)

@@ -25,12 +25,12 @@ class IEFIService {
         return api.get(`/iefis/division/${divisionId}/students`);
     }
 
-    async registerStudent(divisionId, fileDivisionId) {
-        return api.post(`/iefis/division/${divisionId}/students/${fileDivisionId}`);
+    async saveGrades(divisionId, registration) {
+        return api.put(`/iefis/division/${divisionId}/grades`, registration);
     }
 
-    async saveGrade(divisionId, fileDivisionId, grade) {
-        return api.put(`/iefis/division/${divisionId}/students/${fileDivisionId}/grade`, { grade });
+    async updateRegistrationData(divisionId, registration) {
+        return api.put(`/iefis/division/${divisionId}/registration-data`, registration);
     }
 }
 
