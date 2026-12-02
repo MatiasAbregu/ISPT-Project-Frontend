@@ -1,8 +1,7 @@
 import { useContext, useEffect } from 'react'
 import './Global.css'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Login } from './pages/Login'
-import { Home } from './pages/Home'
 import { Students } from './pages/students/Students'
 import { Careers } from './pages/careers/Careers'
 import { Teachers } from './pages/teachers/Teachers'
@@ -63,7 +62,7 @@ function App() {
 
         <Route path="/" element={<Login />} />
         <Route element={<ProtectedRoute />}>
-          <Route path='/inicio' element={<Home />} />
+          <Route path='/inicio' element={<Navigate to="/novedades" replace />} />
           <Route path='/estudiantes' element={<Students />} />
           <Route path='/novedades' element={<News />} />
 
