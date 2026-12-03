@@ -8,7 +8,7 @@ import { TeacherModal } from './TeacherModal';
 import { AssignationModal } from './AssignationModal';
 import '../../styles/pages/teachers/Assignations.css';
 import { UserContext } from '../../context/UserProvider';
-import { useNavigate, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import TeacherAssignationService from '../../services/teachers/TeacherAssignationService';
 import toast from '../../utils/toast';
 import { ObservationModal } from '../modals/ObservationModal';
@@ -17,13 +17,7 @@ export const Assignations = () => {
 
     const [modal, setModal] = useState(false);
     const [typeModal, setTypeModal] = useState();
-    const [academicYear, setAcademicYear] = useState(1);
-
-    const { id } = useParams();
-    const { idCurriculum } = useParams();
-    const { idSubject } = useParams();
     const { idCommission } = useParams();
-    const navigate = useNavigate();
 
     const [data, setData] = useState([]);
     const { user } = useContext(UserContext);
@@ -33,7 +27,7 @@ export const Assignations = () => {
         gettAllTeacherByDivisionId();
     }, []);
 
-    const gettAllTeacherByDivisionId = async (id) => {
+    const gettAllTeacherByDivisionId = async () => {
         try {
             const res = await TeacherAssignationService.getAllTeachersByDivisionId(idCommission);
 

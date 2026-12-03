@@ -13,7 +13,7 @@ import toast from '../../utils/toast'
 
 export const AddExistentPersonModal = ({ setModal, typeModal, getAll }) => {
 
-    const { register, handleSubmit, formState: { errors }, setValue, getValues, clearErrors, reset, watch, setError } = useForm({
+    const { register, handleSubmit, formState: { errors }, setValue, getValues, clearErrors, watch, setError } = useForm({
         resolver: yupResolver(PersonWithCUILYUP(typeModal == "position" ? true : false)),
         shouldUnregister: false
     });

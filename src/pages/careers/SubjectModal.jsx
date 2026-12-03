@@ -8,16 +8,12 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import SubjectYUP from '../../schemas/careers/SubjectYUP'
 import { TimeControl } from '../../components/TimeControl'
 import SubjectService from '../../services/careers/SubjectsService'
-import { useParams } from 'react-router'
 import toast from '../../utils/toast'
-import { useContext } from 'react'
-import { UserContext } from '../../context/UserProvider'
 
 import '../../styles/pages/careers/SubjectModal.css'
 
 export const SubjectModal = ({ setModal, typeModal, curriculumId, subjectId, getByCurriculumId }) => {
 
-    const { user } = useContext(UserContext);
     const [step, setStep] = useState(0);
 
 
@@ -37,15 +33,13 @@ export const SubjectModal = ({ setModal, typeModal, curriculumId, subjectId, get
             if (typeModal === "add") {
                 let finalData = {
                     ...data,
-                    CurriculumId: curriculumId,
-                    createdById: user.id || user.ID
+                    CurriculumId: curriculumId
                 }
                 res = await SubjectService.create(finalData)
             } else {
                 let finalData = {
                     ...data,
                     CurriculumId: curriculumId,
-                    updatedById: user.id || user.ID,
                     Id: subjectId
                 }
                 res = await SubjectService.update(subjectId, finalData);

@@ -16,8 +16,7 @@ export const Subjects = () => {
 
     const [modal, setModal] = useState(false);
     const [typeModal, setTypeModal] = useState();
-    const [turn, setTurn] = useState("Mañana")
-    const [academicYear, setAcademicYear] = useState(1);
+    const [turn] = useState("Mañana")
     const { user } = useContext(UserContext);
     const { idCurriculum } = useParams();
     const { id } = useParams();

@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import '../../styles/pages/courses/EvaluationsModal.css'
 import { InputControl } from '../../components/InputControl'
 import { DateControl } from '../../components/DateControl'
@@ -6,13 +6,11 @@ import { ComboControl } from '../../components/ComboControl'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import toast from '../../utils/toast'
-import { UserContext } from '../../context/UserProvider'
 import EvaluationsCourse from '../../services/courses/EvaluationsCourse'
 import EvaluationYUP from '../../schemas/courses/EvaluationYUP'
 
 export const EvaluationsModal = ({ setModal, divisionId, getAllEvaluations, evaluations = [] }) => {
 
-    const { user } = useContext(UserContext);
 
     const {
         register,
@@ -48,7 +46,6 @@ export const EvaluationsModal = ({ setModal, divisionId, getAllEvaluations, eval
     const onSubmit = async (formData) => {
         try {
             const payload = {
-                createdById: user.id || user.ID,
                 divisionId: Number(divisionId),
                 date: formData.date,
                 type: Number(formData.type),

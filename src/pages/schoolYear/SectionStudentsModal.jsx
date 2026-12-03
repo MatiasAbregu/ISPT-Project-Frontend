@@ -1,6 +1,5 @@
 import '../../styles/pages/schoolYear/SectionStudentsModal.css';
-import { useContext, useState, useEffect } from 'react';
-import { UserContext } from '../../context/UserProvider';
+import { useState, useEffect } from 'react';
 import { InputControl } from '../../components/InputControl'
 import { DateControl } from '../../components/DateControl'
 import '../../styles/pages/schoolYear/SchoolYearModal.css'
@@ -17,10 +16,9 @@ import SectionStudentYUP from '../../schemas/schoolYear/SectionStudentYUP'
 import SectionStudentsService from '../../services/schoolYears/SectionStudentsService'
 
 export const SectionStudentsModal = ({ setModal, getAll }) => {
-    const { data, register, handleSubmit, formState: { errors }, reset, setValue } = useForm({ resolver: yupResolver(SectionStudentYUP) })
+    const { handleSubmit, setValue } = useForm({ resolver: yupResolver(SectionStudentYUP) })
     //const [currentStudentId, setCurrentStudentId] = useState(null);
     const [dataStudents, setDataStudents] = useState([]);
-    const { user } = useContext(UserContext);
     const { id } = useParams();
     const { idSection } = useParams();
 
@@ -28,8 +26,7 @@ export const SectionStudentsModal = ({ setModal, getAll }) => {
         let finalData = {
             ...data,
             schoolYearId: id,
-            divisionId: idSection,
-            createdById: user.id || user.ID
+            divisionId: idSection
         }
         console.log(finalData);
         await SectionStudentsService.PostFileDivision(finalData)

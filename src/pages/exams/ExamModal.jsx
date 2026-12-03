@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, useContext } from 'react'
+import React, { useEffect, useState, useCallback } from 'react'
 import { InputControl } from '../../components/InputControl'
 import '../../styles/pages/exams/ExamModal.css'
 import { ComboControl } from '../../components/ComboControl'
@@ -11,7 +11,6 @@ import toast from '../../utils/toast'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import FinalExamYUP from '../../schemas/exams/FinalExamYUP'
-import { UserContext } from '../../context/UserProvider'
 import { ExamTribunalModal } from './ExamTribunalModal'
 
 export const ExamModal = ({ setModal, getAll, examId, readOnly = false }) => {
@@ -33,7 +32,6 @@ export const ExamModal = ({ setModal, getAll, examId, readOnly = false }) => {
     const [dataSubjects, setDataSubjects] = useState([]);
     const [tribunal, setTribunal] = useState(null);
     const [tribunalModal, setTribunalModal] = useState(false);
-    const { user } = useContext(UserContext);
 
     const handleSubjectChange = useCallback((value) => {
         setValue("subjectId", value, { shouldValidate: true });
@@ -49,15 +47,13 @@ export const ExamModal = ({ setModal, getAll, examId, readOnly = false }) => {
             if (examId) {
                 const finalData = {
                     ...data,
-                    Id: examId,
-                    UpdatedById: user.id || user.ID
+                    Id: examId
                 };
                 await FinalExamService.updateExam(finalData);
                 toast.success("¡Mesa de examen actualizada con éxito!");
             } else {
                 const finalData = {
-                    ...data,
-                    createdById: user.id || user.ID
+                    ...data
                 };
                 await FinalExamService.create(finalData);
                 toast.success("¡Mesa de examen creada con éxito!");

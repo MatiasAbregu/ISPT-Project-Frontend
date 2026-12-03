@@ -13,8 +13,8 @@ import toast from '../../utils/toast'
 import '../../styles/pages/careers/Commissions.css';
 
 export const Commissions = () => {
-    const [modal, setModal] = useState(false);
-    const [typeModal, setTypeModal] = useState();
+    const [modal] = useState(false);
+    const [typeModal] = useState();
     const { id } = useParams();
     const { carreraSlug } = useParams();
     const { idCurriculum } = useParams();
@@ -49,7 +49,7 @@ export const Commissions = () => {
 
     const handleAddDivision = async () => {
         try {
-            const response = await DivisionTemplateService.create(idSubject, user.id || user.ID);
+            const response = await DivisionTemplateService.create(idSubject);
             if (response.data.statusCode === 201) {
                 toast.success(response.data?.object || "¡Operación éxitosa!");
                 getDivisionTemplates();

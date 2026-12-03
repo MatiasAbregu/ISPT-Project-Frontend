@@ -2,7 +2,6 @@ import * as Yup from 'yup';
 
 export default Yup.object().shape({
     id: Yup.number(),
-    updatedById: Yup.string().nullable(),
     email: Yup.string().email("Ingrese un formato de correo válido")
         .matches(/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/, "El email debe incluir una extensión de dominio válida")
         .required("El email es requerido."),

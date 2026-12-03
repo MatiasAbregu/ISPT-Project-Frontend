@@ -1,11 +1,10 @@
-import React, { useCallback, useContext, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router';
 import { InputControl } from '../../components/InputControl';
 import { ComboControl } from '../../components/ComboControl';
 import CareersService from '../../services/careers/CareersService'
 import CurriculumService from '../../services/careers/CurriculumService'
 import toast from '../../utils/toast';
-import { UserContext } from '../../context/UserProvider'
 
 import '../../styles/pages/students/FolderModal.css'
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -22,7 +21,6 @@ export const FolderModal = ({ setModal, studentId }) => {
     const [careerDBId, setCareerDBId] = useState(0);
     const [curriculums, setCurriculums] = useState([]);
     const [generatingCode, setGeneratingCode] = useState(false);
-    const { user } = useContext(UserContext);
 
     const [docsModal, setDocsModal] = useState(false);
     const [selectedFileId, setSelectedFileId] = useState(false);
@@ -95,7 +93,7 @@ export const FolderModal = ({ setModal, studentId }) => {
             const response = await CareersService.getAll();
             if (response.data.statusCode >= 200 && response.data.statusCode < 300) {
                 const data = response.data.object;
-                const careersData = data.map((v, k) => {
+                const careersData = data.map(v => {
                     return { key: v.id, value: v.name };
                 })
                 setCareers(careersData);
@@ -116,7 +114,7 @@ export const FolderModal = ({ setModal, studentId }) => {
             const response = await CurriculumService.getByCareerId(careerId);
             if (response.data.statusCode >= 200 && response.data.statusCode < 300) {
                 const data = response.data.object;
-                const curriculumData = data.map((v, k) => {
+                const curriculumData = data.map(v => {
                     return { key: v.id, value: v.resolution };
                 })
                 setCurriculums(curriculumData);
@@ -179,13 +177,11 @@ export const FolderModal = ({ setModal, studentId }) => {
         let finalData;
         if (creatingFile == 1) {
             finalData = {
-                ...data,
-                createdById: user.id || user.ID
+                ...data
             }
         } else if (creatingFile == 2) {
             finalData = {
                 ...data,
-                updatedById: user.id || user.ID,
             }
         }
 

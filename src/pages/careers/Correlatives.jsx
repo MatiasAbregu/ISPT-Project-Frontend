@@ -16,8 +16,8 @@ import toast from '../../utils/toast';
 
 export const Correlatives = () => {
 
-  const [modal, setModal] = useState(false);
-  const [typeModal, setTypeModal] = useState();
+  const [modal] = useState(false);
+  const [typeModal] = useState();
   const { user } = useContext(UserContext);
   const { idCurriculum } = useParams();
   const { idSubject } = useParams();
@@ -149,7 +149,7 @@ export const Correlatives = () => {
               if (exists) {
                 return prev.map(x =>
                   x.subjectCorrelativeId === row.id
-                    ? { ...x, [fieldToUpdate]: checked, createdById: user.id || user.ID }
+                    ? { ...x, [fieldToUpdate]: checked }
                     : x
                 );
               }
@@ -158,8 +158,7 @@ export const Correlatives = () => {
                 subjectCorrelativeId: row.id,
                 isCorrelative: currentItem.isCorrelative ?? false,
                 isMandatory: currentItem.isMandatory ?? false,
-                [fieldToUpdate]: checked,
-                createdById: user.id || user.ID
+                [fieldToUpdate]: checked
               }];
             });
           }}

@@ -13,5 +13,4 @@ export default Yup.object().shape({
         otherwise: schema => schema.nullable().optional()
     }),
     divisionId: Yup.number().nullable().optional(),
-    createdById: Yup.string().nullable().optional()
 });

@@ -1,7 +1,7 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { InputControl } from '../../components/InputControl'
 import { yupResolver } from '@hookform/resolvers/yup';
-import { get, useForm } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { Table } from '../../components/Table';
 import { ComboControl } from '../../components/ComboControl';
 import DocsYUP from "../../schemas/students/DocsYUP";
@@ -9,10 +9,9 @@ import DocsService from '../../services/students/DocsService';
 import toast from '../../utils/toast';
 
 import '../../styles/pages/modals/DocsModal.css'
-import { UserContext } from '../../context/UserProvider';
 
 export const DocsModal = ({ setModal, fileId }) => {
-    const { register, setValue, watch, handleSubmit, reset, getValues } = useForm({
+    const { register, setValue, watch, handleSubmit, reset } = useForm({
         resolver: yupResolver(DocsYUP),
         defaultValues: {
             fileId: fileId
@@ -20,7 +19,6 @@ export const DocsModal = ({ setModal, fileId }) => {
     });
     const [docsPerYear, setDocsPerYear] = useState([]);
     const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
-    const { user } = useContext(UserContext);
 
     useEffect(() => {
         getDocumentsByFileId(fileId);
@@ -74,7 +72,6 @@ export const DocsModal = ({ setModal, fileId }) => {
             const rows = docsPerYear.map(row => ({
                 id: row.id,
                 fileId: fileId,
-                updatedById: user.id || user.ID,
                 cus: row.cus.check,
                 cnirds: row.cds.check,
                 cda: row.cda.check,
@@ -87,7 +84,6 @@ export const DocsModal = ({ setModal, fileId }) => {
                 dni: data.dni,
                 picture: data.picture,
                 birthdateDocument: data.birthdateDocument,
-                updatedById: user.id || user.ID,
                 rows: rows
             };
 
@@ -112,7 +108,6 @@ export const DocsModal = ({ setModal, fileId }) => {
             const res = await DocsService.addYearInDeliverableDocumentsPerYear({
                 fileId: fileId,
                 year: selectedYear,
-                createdById: user.id || user.ID,
             });
 
             if (res.data.statusCode >= 200 && res.data.statusCode < 300) {

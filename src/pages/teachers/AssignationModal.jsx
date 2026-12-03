@@ -1,11 +1,10 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { InputControl } from '../../components/InputControl'
 import { ComboControl } from '../../components/ComboControl'
 import { StepsControl } from '../../components/StepsControl'
 import { DateControl } from '../../components/DateControl'
-import { UserContext } from '../../context/UserProvider'
 import TeacherService from '../../services/teachers/TeacherService'
 import TeacherAssignationYUP from '../../schemas/teachers/TeacherAssignationYUP'
 
@@ -16,7 +15,6 @@ import TeacherAssignationService from '../../services/teachers/TeacherAssignatio
 export const AssignationModal = ({ setModal, typeModal, teacherDivisionId = 0, getAllTeachersByDivision, divisionId }) => {
 
     const [step, setStep] = useState(0);
-    const { user } = useContext(UserContext);
     const [teachers, setTeachers] = useState([]);
 
     const { register, handleSubmit, formState: { errors }, setValue, getValues, clearErrors, watch, reset } = useForm({
@@ -46,13 +44,11 @@ export const AssignationModal = ({ setModal, typeModal, teacherDivisionId = 0, g
         let finalData;
         if (typeModal == 1) {
             finalData = {
-                ...data,
-                createdById: user.id || user.ID
+                ...data
             }
         } else if (typeModal == 3) {
             finalData = {
                 ...data,
-                updatedById: user.id || user.ID,
                 Id: teacherDivisionId
             }
         }
@@ -108,7 +104,7 @@ export const AssignationModal = ({ setModal, typeModal, teacherDivisionId = 0, g
 
             if (res.data.statusCode >= 200 && res.data.statusCode < 300) {
                 const data = res.data.object;
-                const teachersData = data.map((d, i) => {
+                const teachersData = data.map(d => {
                     return { key: d.id, value: `${d.firstname} ${d.lastname} (DNI: ${d.documentNumber})` }
                 });
                 setTeachers(teachersData);

@@ -1,10 +1,9 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import '../../styles/pages/schoolYear/SectionStudents.css';
 import { InputControl } from '../../components/InputControl';
 import { Table } from '../../components/Table';
 import { Footer } from '../../components/Footer';
 import { Sidebar } from '../../components/Sidebar';
-import { UserContext } from '../../context/UserProvider';
 import { PathInfo } from '../../components/PathInfo';
 import { SectionStudentsModal } from './SectionStudentsModal';
 import SectionStudentsService from '../../services/schoolYears/SectionStudentsService';
@@ -14,7 +13,6 @@ export const SectionStudents = () => {
 
     const [modal, setModal] = useState(false);
     const [typeModal, setTypeModal] = useState();
-    const { user } = useContext(UserContext);  
     const { idSection } = useParams();  
     const [data, setData] = useState([]);
 

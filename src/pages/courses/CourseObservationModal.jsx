@@ -1,14 +1,12 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { InputControl } from '../../components/InputControl';
 import '../../styles/pages/modals/ObservationModal.css';
-import { UserContext } from '../../context/UserProvider';
 import TeacherCourses from '../../services/courses/TeacherCourses';
 import toast from '../../utils/toast';
 
 export const CourseObservationModal = ({ setModal, fileDivisionId }) => {
     const [showEdit, setShowEdit] = useState(false);
-    const { user } = useContext(UserContext);
     const { register, handleSubmit, reset } = useForm({
         defaultValues: { observation: '' }
     });
@@ -33,8 +31,7 @@ export const CourseObservationModal = ({ setModal, fileDivisionId }) => {
         try {
             const response = await TeacherCourses.updateFileDivisionObservation({
                 fileDivisionId,
-                observation,
-                updatedById: user?.id || user?.ID
+                observation
             });
             if (response.data.statusCode >= 200 && response.data.statusCode < 300) {
                 toast.success(response.data.object || 'Observación guardada.');

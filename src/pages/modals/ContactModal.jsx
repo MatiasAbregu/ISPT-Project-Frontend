@@ -76,7 +76,6 @@ export const ContactModal = ({ setModal, personId }) => {
       let finalData;
       finalData = {
         ...data,
-        updatedById: user.id || user.ID,
         contactId: contactId
       }
       const res = await PersonService.updateContact(finalData);

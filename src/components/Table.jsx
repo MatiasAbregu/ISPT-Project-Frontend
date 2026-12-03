@@ -44,7 +44,7 @@ export const Table = ({ columns, data, options, checkboxs, checkboxReadOnly = fa
     const tableRef = useRef(null);
 
     useEffect(() => {
-        setColumnsWidth(columns.map((c, i) => c.width));
+        setColumnsWidth(columns.map(c => c.width));
         setColumnsWidth(prev => [...prev, 120]);
     }, [columns]);
 

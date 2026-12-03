@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from 'react'
+import React, { useState, useEffect } from 'react'
 import { InputControl } from '../../components/InputControl'
 import { DateControl } from '../../components/DateControl'
 import '../../styles/pages/schoolYear/SchoolYearModal.css'
@@ -10,10 +10,9 @@ import SchoolYearService from '../../services/schoolYears/SchoolYearService'
 import CareersService from '../../services/careers/CareersService'
 import CurriculumService from '../../services/careers/CurriculumService'
 import toast from '../../utils/toast'
-import { UserContext } from '../../context/UserProvider'
 
 export const SchoolYearModal = ({ setModal, getAll }) => {
-    const { register, handleSubmit, formState: { errors }, reset, setValue, watch, getValues } = useForm({
+    const { register, handleSubmit, formState: { errors }, setValue, watch, getValues } = useForm({
         resolver: yupResolver(SchoolYearYUP)
     });
 
@@ -23,7 +22,6 @@ export const SchoolYearModal = ({ setModal, getAll }) => {
     const [selectedCurriculum, setSelectedCurriculum] = useState(null);
     const [curriculumDuration, setCurriculumDuration] = useState(0);
 
-    const { user } = useContext(UserContext);
 
     useEffect(() => {
         const subscription = watch((value, { name }) => {
@@ -43,8 +41,7 @@ export const SchoolYearModal = ({ setModal, getAll }) => {
 
     const onSubmit = async (data) => {
         let finalData = {
-            ...data,
-            createdById: user.id || user.ID
+            ...data
         };
 
         Object.keys(finalData).forEach(key => {

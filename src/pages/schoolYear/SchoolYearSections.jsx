@@ -13,8 +13,8 @@ import toast from 'react-hot-toast';
 
 export const SchoolYearSections = () => {
 
-    const [modal, setModal] = useState(false);
-    const [typeModal, setTypeModal] = useState();
+    const [modal] = useState(false);
+    const [typeModal] = useState();
     const { id } = useParams();
     const { idSubject } = useParams();
     const { user } = useContext(UserContext);

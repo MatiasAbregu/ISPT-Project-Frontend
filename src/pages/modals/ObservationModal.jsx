@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { InputControl } from '../../components/InputControl'
 import '../../styles/pages/modals/ObservationModal.css'
 import PersonService from '../../services/people/PersonService';
@@ -6,14 +6,12 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import ObservationYUP from '../../schemas/person-schemas/ObservationYUP';
 import TeacherObservationYUP from '../../schemas/teachers/TeacherDivisionObservationYUP';
-import { UserContext } from '../../context/UserProvider';
 import toast from '../../utils/toast';
 import TeacherAssignationService from '../../services/teachers/TeacherAssignationService';
 
 export const ObservationModal = ({ setModal, sendTo, requestId }) => {
 
   const [showEdit, setShowEdit] = useState(false);
-  const { user } = useContext(UserContext);
 
   const { register, handleSubmit, formState: { errors }, reset } = useForm({
     resolver: yupResolver(sendTo == "person" ? ObservationYUP : TeacherObservationYUP),
@@ -62,7 +60,6 @@ export const ObservationModal = ({ setModal, sendTo, requestId }) => {
       let finalData;
       finalData = {
         ...data,
-        updatedById: user.id || user.ID,
       }
       let res;
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import { InputControl } from '../../components/InputControl'
 import { DateControl } from '../../components/DateControl'
 import '../../styles/pages/careers/ScheduleTemplateModal.css'
@@ -7,8 +7,6 @@ import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import toast from '../../utils/toast'
 import ScheduleTemplateYUP from '../../schemas/careers/ScheduleTemplateYUP'
-import { useContext } from 'react'
-import { UserContext } from '../../context/UserProvider'
 import { TimeControl } from '../../components/TimeControl'
 import ScheduleTemplateService from '../../services/careers/ScheduleTemplateService'
 import { useParams } from 'react-router'
@@ -17,25 +15,22 @@ export const ScheduleTemplateModal = ({ setModal, typeModal, scheduleTemplateId,
 
     const { idCommission } = useParams();
 
-    const { register, handleSubmit, formState: { errors }, reset, setValue, getValues, watch, clearErrors } = useForm({
+    const { handleSubmit, formState: { errors }, reset, setValue, getValues, watch, clearErrors } = useForm({
         resolver: yupResolver(ScheduleTemplateYUP)
     })
 
-    const { user } = useContext(UserContext);
 
     const onSubmit = async (data) => {
         try{
             let res;
             if(typeModal == "add"){
                 let finalData = {
-                    ...data,
-                    createdById: user.id || user.ID
+                    ...data
                 }
                 res = await ScheduleTemplateService.create(idCommission, finalData)
             } else {
                 let finalData = {
                     ...data,
-                    updatedById: user.id || user.ID,
                     Id: scheduleTemplateId
                 }
                 res = await ScheduleTemplateService.update(scheduleTemplateId, finalData)

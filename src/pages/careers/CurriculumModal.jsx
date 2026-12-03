@@ -6,8 +6,6 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import CurriculumService from '../../services/careers/CurriculumService'
 import { DateControl } from '../../components/DateControl'
 import toast from '../../utils/toast'
-import { useContext } from 'react'
-import { UserContext } from '../../context/UserProvider'
 
 import '../../styles/pages/careers/CurriculumModal.css'
 
@@ -15,7 +13,6 @@ export const CurriculumModal = ({ setModal, typeModal, careerId, curriculumId, g
 
     const { register, handleSubmit, setValue, getValues, clearErrors, formState: { errors }, reset, watch } =
         useForm({ resolver: yupResolver(CurriculumYUP) })
-    const { user } = useContext(UserContext);
 
     useEffect(() => {
         register("EndDate");
@@ -31,15 +28,13 @@ export const CurriculumModal = ({ setModal, typeModal, careerId, curriculumId, g
             if (typeModal === "add") {
                 let finalData = {
                     ...data,
-                    CareerId: careerId,
-                    createdById: user.id || user.ID
+                    CareerId: careerId
                 }
                 res = await CurriculumService.create(finalData)
             } else {
                 let finalData = {
                     ...data,
                     CareerId: parseInt(careerId),
-                    updatedById: user.id || user.ID,
                     Id: curriculumId
                 }
                 res = await CurriculumService.update(curriculumId, finalData)

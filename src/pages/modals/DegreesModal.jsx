@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import '../../styles/pages/modals/DegreesModal.css'
 import { InputControl } from '../../components/InputControl'
 import toast from '../../utils/toast';
@@ -6,13 +6,11 @@ import DegreeService from '../../services/students/DegreeService';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import DegreeYUP from '../../schemas/students/DegreeYUP';
-import { UserContext } from '../../context/UserProvider';
 
 export const DegreesModal = ({ setModal, personId }) => {
 
     const [degrees, setDegrees] = useState();
-    const { user } = useContext(UserContext);
-    const { register, handleSubmit, formState: { errors } } = useForm({
+    const { register, handleSubmit } = useForm({
         resolver: yupResolver(DegreeYUP),
         shouldUnregister: false,
         defaultValues: {
@@ -47,10 +45,6 @@ export const DegreesModal = ({ setModal, personId }) => {
 
     const degreeCreate = async (data) => {
         try {
-            let finalData = {
-                ...data,
-                createdById: user.id || user.ID
-            }
             const res = await DegreeService.createDegree(data);
 
             if (res.data.statusCode >= 200 && res.data.statusCode < 300) {
@@ -96,7 +90,7 @@ export const DegreesModal = ({ setModal, personId }) => {
                     </InputControl>
                     <div className='badge-container'>
                         {degrees && degrees.length > 0 ?
-                            degrees.map((v, k) => {
+                            degrees.map(v => {
                                 return (<p key={v.id} className='badge-title'><span onClick={async () => {
                                     await degreeDelete(v.id);
                                 }}>x</span> {v.name}</p>);

@@ -4,8 +4,6 @@ import LocationYUP from "./LocationYUP";
 
 export default Yup.object().shape({
     id: Yup.number(),
-    createdById: Yup.string().nullable(),
-    updatedById: Yup.string().nullable(),
     firstname: Yup.string().matches(/^[\p{L}\p{M} ]+$/u, "El nombre solo puede contener letras y espacios").required("Complete este campo antes de continuar"),
     lastname: Yup.string().matches(/^[\p{L}\p{M} ]+$/u, "El apellido solo puede contener letras y espacios").required("Complete este campo antes de continuar"),
     birthdate: Yup.date().required("Seleccione una fecha de nacimiento"),

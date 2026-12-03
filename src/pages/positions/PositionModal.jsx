@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import '../../styles/pages/positions/PositionModal.css'
 import { InputControl } from '../../components/InputControl'
 import { ComboControl } from '../../components/ComboControl'
@@ -7,7 +7,6 @@ import { StepsControl } from '../../components/StepsControl'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useForm } from 'react-hook-form'
 import StrictPersonYUP from '../../schemas/person-schemas/StrictPersonYUP'
-import { UserContext } from '../../context/UserProvider'
 import PositionService from '../../services/positions/PositionService'
 import toast from '../../utils/toast'
 
@@ -28,7 +27,6 @@ export const PositionModal = ({ setModal, typeModal, personId = 0, getAllPersona
     const [step, setStep] = useState(0);
     const [countrySelected, setCountrySelected] = useState("");
     const countryInitialized = useRef(false);
-    const { user } = useContext(UserContext);
 
     const { register, handleSubmit, formState: { errors }, setValue, getValues, clearErrors, reset, watch, setError } = useForm({
         resolver: yupResolver(StrictPersonYUP),
@@ -101,13 +99,11 @@ export const PositionModal = ({ setModal, typeModal, personId = 0, getAllPersona
         let finalData;
         if (typeModal == 1) {
             finalData = {
-                ...data,
-                createdById: user.id || user.ID
+                ...data
             }
         } else if (typeModal == 3) {
             finalData = {
                 ...data,
-                updatedById: user.id || user.ID,
                 Id: personId
             }
         }

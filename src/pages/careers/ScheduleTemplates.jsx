@@ -5,22 +5,16 @@ import { InputControl } from '../../components/InputControl';
 import { Table } from '../../components/Table';
 import { Footer } from '../../components/Footer';
 import { useParams } from 'react-router';
-import { useNavigate } from 'react-router-dom';
 import { useContext } from 'react';
 import { UserContext } from '../../context/UserProvider';
 import { ScheduleTemplateModal } from './ScheduleTemplateModal';
-import toast from '../../utils/toast'
 import '../../styles/pages/careers/ScheduleTemplates.css';
 import ScheduleTemplateService from '../../services/careers/ScheduleTemplateService';
 
 export const ScheduleTemplates = () => {
     const [modal, setModal] = useState(false);
     const [typeModal, setTypeModal] = useState();
-    const { id } = useParams();
-    const { idCurriculum } = useParams();
-    const { idSubject } = useParams();
     const { idCommission } = useParams();
-    const navigate = useNavigate();
     const [data, setData] = useState([]);
     const { user } = useContext(UserContext);
 

@@ -2,8 +2,6 @@ import * as Yup from 'yup';
 
 export default Yup.object().shape({
     id: Yup.number(),
-    createdById: Yup.string().nullable(),
-    updatedById: Yup.string().nullable(),
     teacherId: Yup.number().required("Es obligatorio seleccionar un docente."),
     divisionId: Yup.number().required("ID de la división obligatorio."),
     teacherStatus: Yup.number()

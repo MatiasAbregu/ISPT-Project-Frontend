@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { InputControl } from '../../components/InputControl'
 import { DateControl } from '../../components/DateControl'
 import { ComboControl } from '../../components/ComboControl'
@@ -7,7 +7,6 @@ import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import PersonYUP from '../../schemas/person-schemas/PersonYUP'
 import StudentService from '../../services/students/StudentService'
-import { UserContext } from '../../context/UserProvider'
 import toast from '../../utils/toast'
 
 import '../../styles/pages/students/StudentModal.css'
@@ -30,7 +29,6 @@ export const StudentModal = ({ setModal, typeModal, studentId = 0, getAllStudent
     const [step, setStep] = useState(0);
     const [countrySelected, setCountrySelected] = useState("");
     const countryInitialized = useRef(false);
-    const { user } = useContext(UserContext);
 
     const { register, handleSubmit, formState: { errors }, setValue, getValues, clearErrors, reset, watch, setError } = useForm({
         resolver: yupResolver(PersonYUP),
@@ -103,13 +101,11 @@ export const StudentModal = ({ setModal, typeModal, studentId = 0, getAllStudent
         let finalData;
         if (typeModal == 1) {
             finalData = {
-                ...data,
-                createdById: user.id || user.ID
+                ...data
             }
         } else if (typeModal == 3) {
             finalData = {
                 ...data,
-                updatedById: user.id || user.ID,
                 Id: studentId
             }
         }
