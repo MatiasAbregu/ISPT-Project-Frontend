@@ -89,8 +89,21 @@ export const ExamTribunalModal = ({ setModal, setData, initialData = {}, readOnl
     };
 
     useEffect(() => {
+        if (readOnly) {
+            const people = [
+                ['PresidentId', 'PresidentName'],
+                ['Vocal1Id', 'Vocal1Name'],
+                ['Vocal2Id', 'Vocal2Name']
+            ].map(([idKey, nameKey]) => ({
+                key: parseId(initialData[idKey]),
+                value: initialData[nameKey] ?? ''
+            })).filter(person => person.key && person.value);
+            setDataPersonal(people);
+            setLoading(false);
+            return;
+        }
         getAllPersonal();
-    }, []);
+    }, [readOnly, initialData]);
 
     // Se cargan los valores extraídos directamente de initialData cuando termina de cargar el personal
     useEffect(() => {

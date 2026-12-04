@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Footer } from "../../components/Footer";
 import { Table } from "../../components/Table";
 import { InputControl } from "../../components/InputControl";
@@ -12,8 +12,13 @@ import { SubjectsAssignationsModal } from "./SubjectsAssignationsModal";
 import TeacherService from "../../services/teachers/TeacherService";
 import { AddExistentPersonModal } from "../modals/AddExistentPersonModal";
 import toast from '../../utils/toast';
+import { UserContext } from "../../context/UserProvider";
 
 export const Teachers = () => {
+
+  const { user, activeRole } = useContext(UserContext);
+  const currentRole = user?.roles?.includes(activeRole) ? activeRole : user?.roles?.[0];
+  const isPreceptor = currentRole === "Preceptor";
 
   const [modal, setModal] = useState(false);
   const [typeModal, setTypeModal] = useState();
@@ -50,7 +55,7 @@ export const Teachers = () => {
       <div className="teachersPageContainer">
         <div className="controls">
           <InputControl icon={"search"} type={"search"}></InputControl>
-          <div className="createControl">
+          {!isPreceptor && <div className="createControl">
             <button className="add-button-teacher" onClick={() => setShowCreateOptions(prev => !prev)}>
               <span className="material-symbols-outlined">add_circle</span>Añadir docente
             </button>
@@ -72,7 +77,7 @@ export const Teachers = () => {
                 Añadir una persona existente a docentes
               </button>
             </div>
-          </div>
+          </div>}
         </div>
         <div className="tableContainer">
           <Table
@@ -96,6 +101,7 @@ export const Teachers = () => {
                   setModal(true);
                 }
               },
+              ...(!isPreceptor ? [
               {
                 value: "edit", onclick: (obj) => {
                   setTypeModal(<TeacherModal setModal={setModal} typeModal={3} teacherId={obj.id} getAllTeachers={getAllTeachers} />);
@@ -126,6 +132,7 @@ export const Teachers = () => {
                   setModal(true);
                 }
               }
+              ] : [])
             ]}
             showId={false}
             data={data} />

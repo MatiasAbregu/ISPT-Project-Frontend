@@ -20,15 +20,15 @@ class StudentService {
     }
 
     getMySubjects() {
-        return api.get("/students/my-subjects");
+        return api.get("/student-courses/my-subjects");
     }
 
     getMySubjectEvaluations(fileDivisionId) {
-        return api.get(`/students/my-subjects/${fileDivisionId}/evaluations`);
+        return api.get(`/student-courses/my-subjects/${fileDivisionId}/evaluations`);
     }
 
     getMySubjectAttendance(fileDivisionId) {
-        return api.get(`/students/my-subjects/${fileDivisionId}/attendance`);
+        return api.get(`/student-courses/my-subjects/${fileDivisionId}/attendance`);
     }
 
     getStudentsBySchoolYearId(schoolYearId) {

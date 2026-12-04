@@ -91,11 +91,17 @@ export const ExamModal = ({ setModal, getAll, examId, readOnly = false }) => {
             const res = await FinalExamService.getFinalExamById(id);
             if (res.data?.statusCode >= 200 && res.data?.statusCode < 300) {
                 const data = res.data.object;
+                if (readOnly) {
+                    setDataSubjects([{ key: data.subjectId, value: data.subjectName ?? data.SubjectName ?? '' }]);
+                }
 
                 const tribunalData = {
                     PresidentId: data.tribunal?.presidentId ?? data.tribunal?.PresidentId ?? null,
+                    PresidentName: data.tribunal?.presidentName ?? data.tribunal?.PresidentName ?? '',
                     Vocal1Id: data.tribunal?.vocal1Id ?? data.tribunal?.Vocal1Id ?? null,
-                    Vocal2Id: data.tribunal?.vocal2Id ?? data.tribunal?.Vocal2Id ?? null
+                    Vocal1Name: data.tribunal?.vocal1Name ?? data.tribunal?.Vocal1Name ?? '',
+                    Vocal2Id: data.tribunal?.vocal2Id ?? data.tribunal?.Vocal2Id ?? null,
+                    Vocal2Name: data.tribunal?.vocal2Name ?? data.tribunal?.Vocal2Name ?? ''
                 };
 
                 const formattedDate = data.date ? data.date.split('T')[0] : '';
@@ -120,8 +126,8 @@ export const ExamModal = ({ setModal, getAll, examId, readOnly = false }) => {
     };
 
     useEffect(() => {
-        getAllSubjects();
-    }, []);
+        if (!readOnly) getAllSubjects();
+    }, [readOnly]);
 
     useEffect(() => {
         if (examId) {

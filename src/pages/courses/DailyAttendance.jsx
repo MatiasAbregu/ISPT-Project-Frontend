@@ -53,8 +53,8 @@ export const DailyAttendance = () => {
 
     const markHoliday = async () => {
         try {
-            await TeacherCourses.updateDailyAttendance(fecha, data.map(row => ({ fileDivisionId: row.fileDivisionId, status: "Justificado" })));
-            setData(prev => prev.map(row => ({ ...row, status: "Justificado" })));
+            await TeacherCourses.updateDailyAttendance(fecha, data.map(row => ({ fileDivisionId: row.fileDivisionId, status: "Presente" })));
+            setData(prev => prev.map(row => ({ ...row, status: "Presente" })));
             toast.success("Día marcado como feriado.");
         } catch (error) {
             toast.error(error.response?.data?.message ?? "No se pudo marcar el día como feriado.");
