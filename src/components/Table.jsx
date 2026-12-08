@@ -236,17 +236,21 @@ export const Table = ({ columns, data, options, checkboxs, checkboxReadOnly = fa
                             <tr key={getRowKey(obj, ((visiblePage - 1) * pageSize) + i)}>
                                 {
                                     checkboxs ?
-                                        Object.entries(obj).map(([key, value], i2) => {
+                                        Object.entries(obj).map(([key, value], i2, entries) => {
                                             if ((showId === false && key === 'id') || hiddenColumns.includes(key)) {
                                                 return null;
                                             }
+                                            const visibleIndex = entries.slice(0, i2).filter(([entryKey]) =>
+                                                !(showId === false && entryKey === 'id') && !hiddenColumns.includes(entryKey)
+                                            ).length;
+                                            const label = columns?.[visibleIndex]?.name ?? key;
                                             if (typeof value === "object" && value !== null && "check" in value) {
 
                                                 const textKey = Object.keys(value).find(k => k !== "check");
                                                 const labelText = textKey ? value[textKey] : "";
 
                                                 return (
-                                                    <td key={i2}>
+                                                    <td key={i2} data-label={label}>
                                                         <div className="tdCheck">
                                                             {formatIfDateTime(labelText)}
                                                             <InputControl type={"checkbox"} typeCheckbox={2}
@@ -256,17 +260,20 @@ export const Table = ({ columns, data, options, checkboxs, checkboxReadOnly = fa
                                                         </div>
                                                     </td>);
                                             } else
-                                                return (<td key={i2}>{formatIfDateTime(value)}</td>);
+                                                return (<td key={i2} data-label={label}>{formatIfDateTime(value)}</td>);
                                         })
-                                        : Object.entries(obj).map(([key, value], i2) => {
+                                        : Object.entries(obj).map(([key, value], i2, entries) => {
                                             if ((showId === false && key === 'id') || key === 'state' || hiddenColumns.includes(key)) {
                                                 return null;
                                             }
-                                            return (<td key={i2}>{renderCellValue(obj, key, value)}</td>);
+                                            const visibleIndex = entries.slice(0, i2).filter(([entryKey]) =>
+                                                !(showId === false && entryKey === 'id') && entryKey !== 'state' && !hiddenColumns.includes(entryKey)
+                                            ).length;
+                                            return (<td key={i2} data-label={columns?.[visibleIndex]?.name ?? key}>{renderCellValue(obj, key, value)}</td>);
                                         })
                                 }{
                                     options ?
-                                        <td>
+                                        <td data-label="Opciones">
                                             <div className="optionsContainer">
                                                 {
                                                     options.map((v, i) => {

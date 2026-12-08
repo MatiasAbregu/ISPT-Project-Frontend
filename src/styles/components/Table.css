@@ -197,6 +197,85 @@
 }
 
 @media (max-width: 520px) {
+    .tableScrollContainer {
+        overflow-x: visible;
+    }
+
+    .table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin: 8px 0;
+        overflow: visible;
+        border-radius: 0;
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table tbody {
+        display: grid;
+        gap: 10px;
+    }
+
+    .table tbody tr {
+        display: block;
+        overflow: hidden;
+        border-radius: 12px;
+        background: white;
+        box-shadow: 0 2px 8px rgb(0 0 0 / 14%);
+    }
+
+    .table tbody td {
+        display: grid;
+        grid-template-columns: minmax(88px, 36%) minmax(0, 1fr);
+        align-items: start;
+        gap: 8px;
+        width: auto;
+        padding: 10px;
+        border-right: 0;
+        text-align: left;
+        overflow: visible;
+        overflow-wrap: anywhere;
+        font-size: .9rem;
+    }
+
+    .table tbody td::before {
+        content: attr(data-label);
+        color: #6f2c7e;
+        font-size: .78rem;
+        font-weight: 700;
+        text-align: left;
+    }
+
+    .table tbody td[data-label="Opciones"] {
+        display: block;
+        border-bottom: 0;
+    }
+
+    .table tbody td[data-label="Opciones"]::before {
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .table tbody td[colspan] {
+        display: block;
+        text-align: center;
+    }
+
+    .table tbody td[colspan]::before {
+        content: none;
+    }
+
+    .table .tdCheck {
+        justify-content: flex-start;
+    }
+
+    .tablePagination {
+        width: calc(100% - 16px);
+    }
+
     .tablePagination {
         flex-wrap: wrap;
         gap: 8px;
