@@ -135,7 +135,7 @@ export const Sidebar = () => {
                     user ?
                         hasRole("Directivo") || hasRole("Preceptor") ?
                             <>
-                                <NavLink to={"/estudiantes"} className={url.pathname.startsWith("/estudiantes") ? "activated" : ""}>
+                                <NavLink to={"/estudiantes"} className={url.pathname === "/estudiantes" || url.pathname.startsWith("/estudiantes/") ? "activated" : ""}>
                                     <span className="material-symbols-outlined">school</span><li>Estudiantes</li>
                                 </NavLink>
                                 <NavLink to={"/docentes"} className={url.pathname.startsWith("/docentes") ? "activated" : ""}>

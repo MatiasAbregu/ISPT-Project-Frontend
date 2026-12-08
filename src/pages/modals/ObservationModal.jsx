@@ -9,7 +9,7 @@ import TeacherObservationYUP from '../../schemas/teachers/TeacherDivisionObserva
 import toast from '../../utils/toast';
 import TeacherAssignationService from '../../services/teachers/TeacherAssignationService';
 
-export const ObservationModal = ({ setModal, sendTo, requestId }) => {
+export const ObservationModal = ({ setModal, sendTo, requestId, readOnly = false }) => {
 
   const [showEdit, setShowEdit] = useState(false);
 
@@ -87,17 +87,14 @@ export const ObservationModal = ({ setModal, sendTo, requestId }) => {
       <h4>Observaciones</h4>
       <div className="observationFormContainer">
         <form onSubmit={handleSubmit(updateObservation, e => console.log(e))}>
-          <InputControl type={"textarea"} icon={"visibility"} register={register} data={"observation"} readonly={!showEdit}
+          <InputControl type={"textarea"} icon={"visibility"} register={register} data={"observation"} readonly={readOnly || !showEdit}
             error={errors.observation}>Observaciones</InputControl>
-          <div className='buttonContainer'>
+          {!readOnly && <div className='buttonContainer'>
             <span class="material-symbols-outlined edit" onClick={() => setShowEdit(prev => !prev)}>edit</span>
-            {
-              showEdit ?
-                <button type="submit" className="add-button">
-                  <span className="material-symbols-outlined">save</span> Guardar cambios
-                </button> : <></>
-            }
-          </div>
+            {showEdit && <button type="submit" className="add-button">
+              <span className="material-symbols-outlined">save</span> Guardar cambios
+            </button>}
+          </div>}
         </form>
       </div>
     </article >

@@ -35,7 +35,8 @@ export const PathInfo = ({}) => {
         estudiantes: "Estudiantes",
         estudiante: "Estudiante",
         divisiones: "Divisiones",
-        horarios: "Horarios"
+        horarios: "Horarios",
+        "estudiantes-en-riesgo": "Estudiantes en riesgo"
     };
 
     const rawSegments = url.pathname.split("/").filter(Boolean);

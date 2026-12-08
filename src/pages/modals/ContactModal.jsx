@@ -8,7 +8,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import PersonService from '../../services/people/PersonService';
 import toast from '../../utils/toast'
 
-export const ContactModal = ({ setModal, personId }) => {
+export const ContactModal = ({ setModal, personId, readOnly = false }) => {
 
   const [showEdit, setShowEdit] = useState(false);
   const [contactId, setContactId] = useState();
@@ -118,7 +118,7 @@ export const ContactModal = ({ setModal, personId }) => {
             Persona asociada al contacto de emergencia
           </InputControl>
           <div className='buttonContainer'>
-            {
+            {!readOnly && (
               user ?
                 user.roles.includes("Directivo") || user.roles.includes("Preceptor") ?
                   <span class="material-symbols-outlined edit" onClick={() => setShowEdit(prev => !prev)}>
@@ -126,7 +126,7 @@ export const ContactModal = ({ setModal, personId }) => {
                   </span>
                   : undefined
                 : undefined
-            }
+            )}
             {
               showEdit ?
                 <button type="submit" className="add-button">

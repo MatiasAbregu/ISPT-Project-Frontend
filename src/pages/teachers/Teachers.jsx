@@ -132,7 +132,26 @@ export const Teachers = () => {
                   setModal(true);
                 }
               }
-              ] : [])
+              ] : [
+                {
+                  value: "subjectsTeacher", onclick: (obj) => {
+                    setTypeModal(<SubjectsAssignationsModal setModal={setModal} teacherId={obj.id} />);
+                    setModal(true);
+                  }
+                },
+                {
+                  value: "contact", onclick: (obj) => {
+                    setTypeModal(<ContactModal setModal={setModal} personId={obj.id} readOnly />);
+                    setModal(true);
+                  }
+                },
+                {
+                  value: "observation", onclick: (obj) => {
+                    setTypeModal(<ObservationModal setModal={setModal} sendTo={"person"} requestId={obj.id} readOnly />);
+                    setModal(true);
+                  }
+                }
+              ])
             ]}
             showId={false}
             data={data} />
