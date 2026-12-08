@@ -1,10 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import toast from '../../utils/toast';
 import { Sidebar } from '../../components/Sidebar';
 import { Footer } from '../../components/Footer';
 import { PathInfo } from '../../components/PathInfo';
 import { Table } from '../../components/Table';
+import { UserContext } from '../../context/UserProvider';
 import InscriptionRequestsService from '../../services/schoolYears/InscriptionRequestsService';
 import '../../styles/pages/schoolYear/InscriptionRequests.css';
 
@@ -21,6 +22,9 @@ const statusLabels = {
 export const InscriptionRequestDetail = () => {
     const { id: schoolYearId, fileCurriculumId, ciclosLectivosSlug } = useParams();
     const navigate = useNavigate();
+    const { user, activeRole } = useContext(UserContext);
+    const currentRole = user?.roles?.includes(activeRole) ? activeRole : user?.roles?.[0];
+    const hideApprovedSubjects = currentRole === 'Directivo' || currentRole === 'Preceptor';
     const [requests, setRequests] = useState([]);
     const [decisions, setDecisions] = useState({});
     const [savedDecisions, setSavedDecisions] = useState({});
@@ -37,7 +41,9 @@ export const InscriptionRequestDetail = () => {
                 setRequests(rows);
                 const student = rows.find(item => String(item.fileCurriculumId) === String(fileCurriculumId));
                 setIsRegistrationClosed(Boolean(student?.isRegistrationClosed ?? student?.IsRegistrationClosed));
-                const initial = Object.fromEntries((student?.divisions ?? []).map(item => [item.fileDivisionId, item.status]));
+                const visibleDivisions = (student?.divisions ?? []).filter(item => !hideApprovedSubjects
+                    || !(item.isSubjectApproved ?? item.IsSubjectApproved));
+                const initial = Object.fromEntries(visibleDivisions.map(item => [item.fileDivisionId, item.status]));
                 setDecisions(initial);
                 setSavedDecisions(initial);
             } catch (error) {
@@ -47,10 +53,12 @@ export const InscriptionRequestDetail = () => {
             }
         };
         loadRequests();
-    }, [schoolYearId, fileCurriculumId]);
+    }, [schoolYearId, fileCurriculumId, hideApprovedSubjects]);
 
-    const student = requests.find(item => String(item.fileCurriculumId) === String(fileCurriculumId));
-    const divisions = student?.divisions ?? [];
+    const requestedStudent = requests.find(item => String(item.fileCurriculumId) === String(fileCurriculumId));
+    const divisions = (requestedStudent?.divisions ?? []).filter(item => !hideApprovedSubjects
+        || !(item.isSubjectApproved ?? item.IsSubjectApproved));
+    const student = divisions.length > 0 ? requestedStudent : undefined;
     const changedDecisions = useMemo(() => divisions
         .filter(item => decisions[item.fileDivisionId] !== savedDecisions[item.fileDivisionId])
         .map(item => ({ fileDivisionId: item.fileDivisionId, status: decisions[item.fileDivisionId] })),

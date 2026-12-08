@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import toast from '../../utils/toast';
 import { Sidebar } from '../../components/Sidebar';
@@ -6,12 +6,16 @@ import { Footer } from '../../components/Footer';
 import { PathInfo } from '../../components/PathInfo';
 import { Table } from '../../components/Table';
 import { ComboControl } from '../../components/ComboControl';
+import { UserContext } from '../../context/UserProvider';
 import InscriptionRequestsService from '../../services/schoolYears/InscriptionRequestsService';
 import '../../styles/pages/schoolYear/InscriptionRequests.css';
 
 export const InscriptionRequests = () => {
     const { id: schoolYearId, ciclosLectivosSlug } = useParams();
     const navigate = useNavigate();
+    const { user, activeRole } = useContext(UserContext);
+    const currentRole = user?.roles?.includes(activeRole) ? activeRole : user?.roles?.[0];
+    const hideApprovedSubjects = currentRole === 'Directivo' || currentRole === 'Preceptor';
     const [requests, setRequests] = useState([]);
     const [loading, setLoading] = useState(true);
     const [requestView, setRequestView] = useState('pending');
@@ -31,15 +35,14 @@ export const InscriptionRequests = () => {
         loadRequests();
     }, [schoolYearId]);
 
-    const visibleRequests = requests.filter(student => {
-        const hasPendingSubjects = typeof student.pendingDivisionsCount === 'number'
-            ? student.pendingDivisionsCount > 0
-            : student.divisions.some(division => Number(division.status) === 0 || String(division.status).toLowerCase() === 'pendiente');
-        const isCompleted = typeof student.isCompleted === 'boolean'
-            ? student.isCompleted
-            : student.divisions.length > 0 && !hasPendingSubjects;
-        return requestView === 'pending' ? hasPendingSubjects : isCompleted;
-    });
+    const visibleRequests = requests.map(student => {
+        const divisions = (student.divisions ?? []).filter(division => !hideApprovedSubjects
+            || !(division.isSubjectApproved ?? division.IsSubjectApproved));
+        const hasPendingSubjects = divisions.some(division => Number(division.status) === 0
+            || String(division.status).toLowerCase() === 'pendiente');
+        return { ...student, divisions, hasPendingSubjects };
+    }).filter(student => student.divisions.length > 0
+        && (requestView === 'pending' ? student.hasPendingSubjects : !student.hasPendingSubjects));
 
     const tableData = visibleRequests.map(student => ({
         fileCurriculumId: student.fileCurriculumId,

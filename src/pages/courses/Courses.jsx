@@ -114,11 +114,11 @@ export const Courses = () => {
                         },
                         { value: "exams", icon: "list_alt_check", onclick: (obj) => { navigate(`/cursos/${obj.divisionId}/evaluaciones`) } },
                         { value: "attendance", icon: "calendar_add_on", onclick: (obj) => { navigate(`/cursos/${obj.divisionId}/asistencia`) } },
-                        { value: "iefi", show: (obj) => obj.isClosed, onclick: (obj) => { navigate(`/cursos/${obj.divisionId}/iefi`) } },
+                        { value: "iefi", show: (obj) => obj.isClosed && !obj.isPractical, onclick: (obj) => { navigate(`/cursos/${obj.divisionId}/iefi`) } },
                         { value: "lock", onclick: (obj) => closeDivision(obj), title: "Cerrar curso" }
                     ]}
                     data={data}
-                    hiddenColumns={["divisionId", "isClosed", "curriculum", "contactHour"]}
+                    hiddenColumns={["divisionId", "isClosed", "isPractical", "curriculum", "contactHour"]}
                     showId={false} />
                 <Footer />
             </div>
